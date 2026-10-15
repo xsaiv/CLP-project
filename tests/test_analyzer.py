@@ -76,3 +76,24 @@ for url in test_urls:
             "recommended_action"
         ]
     )
+
+    print(
+        "TI status:",
+        result[
+            "threat_intel_status"
+        ]
+    )
+
+    print(
+        "TI score:",
+        result[
+            "ti_score"
+        ]
+    )
+
+    print(
+        "Target:",
+        result[
+            "phishtank_target"
+        ]
+    )

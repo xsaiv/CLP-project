@@ -1,3 +1,8 @@
+from app.services.threat_intel import (
+    check_phishtank_local,
+    get_threat_intel_status,
+    calculate_ti_score
+)
 from app.services.feature_extractor import (
     extract_url_features
 )
@@ -69,15 +74,26 @@ def analyze_url(url):
 
 
     # -----------------------------------
-    # 4. Temporary TI values
-    # Day 6 will replace these
+    # 4. Threat intelligence analysis
     # -----------------------------------
 
-    threat_intel_status = (
-        "Not Integrated Yet"
+    phishtank_result = (
+      check_phishtank_local(
+        url
+      )
     )
 
-    ti_score = 0
+    threat_intel_status = (
+      get_threat_intel_status(
+         phishtank_result
+      )
+    )
+
+    ti_score = (
+      calculate_ti_score(
+         phishtank_result
+      )
+     )
 
 
     # -----------------------------------
@@ -155,7 +171,27 @@ def analyze_url(url):
             risk_level,
 
         "recommended_action":
-            recommended_action
+            recommended_action,
+
+        "phishtank_in_database":
+            phishtank_result[
+              "in_database"
+            ],
+
+        "phishtank_target":
+           phishtank_result[
+             "target"
+           ],
+
+        "phishtank_phish_id":
+           phishtank_result[
+            "phish_id"
+           ],
+
+        "phishtank_detail_page":
+           phishtank_result[
+            "detail_page"
+           ],
     }
 
     return result

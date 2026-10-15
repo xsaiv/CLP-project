@@ -22,12 +22,23 @@ class URLAnalysisRequest(BaseModel):
     @field_validator("url")
     @classmethod
     def validate_url(cls, value):
+
         value = value.strip()
 
         if not value:
-            raise ValueError(
-                "URL cannot be empty"
-            )
+           raise ValueError(
+              "URL cannot be empty"
+           )
+
+        if " " in value:
+           raise ValueError(
+              "URL cannot contain spaces"
+           )
+
+        if "." not in value:
+           raise ValueError(
+              "URL must contain a valid domain or IP address"
+           )
 
         return value
 
@@ -50,6 +61,11 @@ class URLAnalysisResponse(BaseModel):
 
     threat_intel_status: str
     ti_score: int
+
+    phishtank_in_database: bool
+    phishtank_target: str | None = None
+    phishtank_phish_id: int | None = None
+    phishtank_detail_page: str | None = None
 
     risk_score: float
     risk_level: str
