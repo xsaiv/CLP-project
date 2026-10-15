@@ -188,6 +188,27 @@ The planned dashboard will display information such as:
 - Security events
 - Blocked requests
 
+# AI-Based Phishing and Scam Detection System
+
+## Backend
+
+The backend is implemented using FastAPI and currently supports URL
+analysis using:
+
+- 17-feature machine-learning model
+- Rule-based URL analysis
+- PhishTank threat intelligence
+- Risk scoring
+- Risk-level classification
+- Recommended security actions
+
+## Run the backend
+
+Activate the virtual environment:
+
+```bash
+source venv/bin/activate
+
 ## Current Progress
 
 ### Week 1
