@@ -2,6 +2,7 @@ from fastapi import (
     FastAPI,
     HTTPException
 )
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.schemas.url_schema import (
     URLAnalysisRequest,
@@ -24,7 +25,17 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
-
+allowed_origins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 @app.get("/")
 def root():
