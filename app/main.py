@@ -13,8 +13,11 @@ from app.services.analyzer import (
     analyze_url
 )
 
-from app.database.database import create_database_tables
-
+from app.database.database import (
+    SessionLocal,
+    create_database_tables,
+)
+from app.database.crud import save_analysis_result
 
 app = FastAPI(
     title=(
@@ -66,9 +69,8 @@ def analyze_url_endpoint(
 ):
     """
     Analyse a submitted URL using machine learning,
-    rule-based detection, and risk scoring.
-
-    Threat intelligence will be integrated separately.
+    rule-based detection, threat intelligence,
+    and final risk scoring.
     """
 
     try:
@@ -76,6 +78,16 @@ def analyze_url_endpoint(
         result = analyze_url(
             request.url
         )
+
+        db = SessionLocal()
+
+        try:
+            save_analysis_result(
+                db=db,
+                result=result
+            )
+        finally:
+            db.close()
 
         return result
 
@@ -88,4 +100,3 @@ def analyze_url_endpoint(
                 "analysing the URL"
             )
         ) from error
-
