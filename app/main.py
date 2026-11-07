@@ -13,6 +13,8 @@ from app.services.analyzer import (
     analyze_url
 )
 
+from app.database.database import create_database_tables
+
 
 app = FastAPI(
     title=(
@@ -36,6 +38,8 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+create_database_tables()
 
 @app.get("/")
 def root():

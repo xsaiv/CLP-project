@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/online-valid.csv
 data/online-valid-new.csv
+*.db
