@@ -53,18 +53,38 @@ def get_risk_level(risk_score):
 
 
 def get_recommended_action(risk_level):
-    """
-    Map risk level to a recommended action.
-    """
 
-    actions = {
-        "Low": "Allow",
-        "Medium": "Warn",
-        "High": "Strong Warning",
-        "Critical": "Block"
+    recommendations = {
+
+        "Low": (
+            "The URL currently shows a low level of phishing risk. "
+            "You may continue, but remain cautious and avoid entering "
+            "sensitive information if anything appears unusual."
+        ),
+
+        "Medium": (
+            "This URL contains some suspicious indicators. "
+            "Proceed with caution, verify the website and sender, "
+            "and avoid entering passwords, payment details, or other "
+            "sensitive information."
+        ),
+
+        "High": (
+            "This URL shows several indicators commonly associated "
+            "with phishing. It is strongly recommended that you do not "
+            "open the link or provide any personal, login, or financial "
+            "information."
+        ),
+
+        "Critical": (
+            "This URL presents a critical phishing risk or matches "
+            "known malicious information. Do not visit the website, "
+            "do not enter any information, and close or report the "
+            "link immediately."
+        )
     }
 
-    return actions.get(
+    return recommendations.get(
         risk_level,
-        "Unknown"
+        "Unable to determine a recommended action."
     )

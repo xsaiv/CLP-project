@@ -58,7 +58,7 @@ def get_analysis_history(
 
 def get_dashboard_statistics(
     db: Session,
-    recent_limit: int = 5
+    recent_limit: int = 10
 ):
     total_analyses = (
         db.query(AnalysisResult)

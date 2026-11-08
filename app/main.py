@@ -143,7 +143,7 @@ def get_dashboard_stats():
 
         statistics = get_dashboard_statistics(
             db=db,
-            recent_limit=5
+            recent_limit=10
         )
 
         recent_analyses = []
