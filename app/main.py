@@ -23,9 +23,14 @@ import json
 from app.database.crud import (
     get_analysis_history,
     save_analysis_result,
+    get_dashboard_statistics,
 )
 
 from app.schemas.history_schema import AnalysisHistoryItem
+
+from app.schemas.dashboard_schema import (
+    DashboardStatisticsResponse,
+)
 
 app = FastAPI(
     title=(
@@ -124,6 +129,77 @@ def get_history(
         return history
 
     finally:
+        db.close()
+
+@app.get(
+    "/dashboard/stats",
+    response_model=DashboardStatisticsResponse
+)
+def get_dashboard_stats():
+
+    db = SessionLocal()
+
+    try:
+
+        statistics = get_dashboard_statistics(
+            db=db,
+            recent_limit=5
+        )
+
+        recent_analyses = []
+
+        for record in statistics[
+            "recent_analyses"
+        ]:
+
+            recent_analyses.append(
+                {
+                    "id": record.id,
+                    "url": record.url,
+                    "timestamp": record.timestamp,
+
+                    "ml_score_percent":
+                        record.ml_score_percent,
+
+                    "ml_classification":
+                        record.ml_classification,
+
+                    "threat_intel_status":
+                        record.threat_intel_status,
+
+                    "risk_score":
+                        record.risk_score,
+
+                    "risk_level":
+                        record.risk_level,
+
+                    "recommended_action":
+                        record.recommended_action
+                }
+            )
+
+        return {
+            "total_analyses":
+                statistics["total_analyses"],
+
+            "low_count":
+                statistics["low_count"],
+
+            "medium_count":
+                statistics["medium_count"],
+
+            "high_count":
+                statistics["high_count"],
+
+            "critical_count":
+                statistics["critical_count"],
+
+            "recent_analyses":
+                recent_analyses
+        }
+
+    finally:
+
         db.close()
 
 @app.post(
