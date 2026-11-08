@@ -1,6 +1,7 @@
 from fastapi import (
     FastAPI,
-    HTTPException
+    HTTPException,
+    Query
 )
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,7 +18,14 @@ from app.database.database import (
     SessionLocal,
     create_database_tables,
 )
-from app.database.crud import save_analysis_result
+
+import json
+from app.database.crud import (
+    get_analysis_history,
+    save_analysis_result,
+)
+
+from app.schemas.history_schema import AnalysisHistoryItem
 
 app = FastAPI(
     title=(
@@ -59,6 +67,64 @@ def health_check():
             "healthy"
     }
 
+
+@app.get(
+    "/history",
+    response_model=list[AnalysisHistoryItem]
+)
+def get_history(
+    limit: int = Query(
+        default=100,
+        ge=1,
+        le=500
+    )
+):
+    db = SessionLocal()
+
+    try:
+        records = get_analysis_history(
+            db=db,
+            limit=limit
+        )
+
+        history = []
+
+        for record in records:
+
+            try:
+                findings = json.loads(
+                    record.rule_findings
+                )
+            except Exception:
+                findings = []
+
+            history.append(
+                {
+                    "id": record.id,
+                    "url": record.url,
+                    "timestamp": record.timestamp,
+
+                    "ml_score": record.ml_score,
+                    "ml_score_percent": record.ml_score_percent,
+                    "ml_classification": record.ml_classification,
+
+                    "rule_score": record.rule_score,
+                    "rule_findings": findings,
+
+                    "threat_intel_status": record.threat_intel_status,
+                    "ti_score": record.ti_score,
+                    "phishtank_target": record.phishtank_target,
+
+                    "risk_score": record.risk_score,
+                    "risk_level": record.risk_level,
+                    "recommended_action": record.recommended_action
+                }
+            )
+
+        return history
+
+    finally:
+        db.close()
 
 @app.post(
     "/analyze/url",

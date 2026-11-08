@@ -35,9 +35,23 @@ def save_analysis_result(
     )
 
     db.add(analysis_record)
-
     db.commit()
-
     db.refresh(analysis_record)
 
     return analysis_record
+
+
+def get_analysis_history(
+    db: Session,
+    limit: int = 100
+):
+    records = (
+        db.query(AnalysisResult)
+        .order_by(
+            AnalysisResult.timestamp.desc()
+        )
+        .limit(limit)
+        .all()
+    )
+
+    return records
