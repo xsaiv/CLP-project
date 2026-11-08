@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import List
 
 from pydantic import BaseModel
 
@@ -21,6 +21,12 @@ class DashboardRecentAnalysis(BaseModel):
     recommended_action: str
 
 
+class DashboardActivityItem(BaseModel):
+
+    date: str
+    count: int
+
+
 class DashboardStatisticsResponse(BaseModel):
 
     total_analyses: int
@@ -29,6 +35,13 @@ class DashboardStatisticsResponse(BaseModel):
     medium_count: int
     high_count: int
     critical_count: int
+
+    legitimate_count: int
+    phishing_count: int
+
+    activity_by_date: List[
+        DashboardActivityItem
+    ]
 
     recent_analyses: List[
         DashboardRecentAnalysis

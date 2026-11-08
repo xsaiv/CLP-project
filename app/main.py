@@ -155,8 +155,11 @@ def get_dashboard_stats():
             recent_analyses.append(
                 {
                     "id": record.id,
+
                     "url": record.url,
-                    "timestamp": record.timestamp,
+
+                    "timestamp":
+                        record.timestamp,
 
                     "ml_score_percent":
                         record.ml_score_percent,
@@ -193,6 +196,15 @@ def get_dashboard_stats():
 
             "critical_count":
                 statistics["critical_count"],
+
+            "legitimate_count":
+                statistics["legitimate_count"],
+
+            "phishing_count":
+                statistics["phishing_count"],
+
+            "activity_by_date":
+                statistics["activity_by_date"],
 
             "recent_analyses":
                 recent_analyses

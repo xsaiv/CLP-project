@@ -97,6 +97,24 @@ def get_dashboard_statistics(
         .count()
     )
 
+    legitimate_count = (
+        db.query(AnalysisResult)
+        .filter(
+            AnalysisResult.ml_classification
+            == "Legitimate"
+        )
+        .count()
+    )
+
+    phishing_count = (
+        db.query(AnalysisResult)
+        .filter(
+            AnalysisResult.ml_classification
+            == "Phishing"
+        )
+        .count()
+    )
+
     recent_analyses = (
         db.query(AnalysisResult)
         .order_by(
@@ -106,11 +124,56 @@ def get_dashboard_statistics(
         .all()
     )
 
+    all_analyses = (
+        db.query(AnalysisResult)
+        .order_by(
+            AnalysisResult.timestamp.asc()
+        )
+        .all()
+    )
+
+    activity_counts = {}
+
+    for record in all_analyses:
+
+        if not record.timestamp:
+            continue
+
+        analysis_date = (
+            record.timestamp
+            .date()
+            .isoformat()
+        )
+
+        activity_counts[analysis_date] = (
+            activity_counts.get(
+                analysis_date,
+                0
+            )
+            + 1
+        )
+
+    activity_by_date = [
+        {
+            "date": date,
+            "count": count
+        }
+        for date, count
+        in activity_counts.items()
+    ]
+
     return {
         "total_analyses": total_analyses,
+
         "low_count": low_count,
         "medium_count": medium_count,
         "high_count": high_count,
         "critical_count": critical_count,
+
+        "legitimate_count": legitimate_count,
+        "phishing_count": phishing_count,
+
+        "activity_by_date": activity_by_date,
+
         "recent_analyses": recent_analyses
     }
