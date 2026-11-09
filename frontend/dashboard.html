@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | PhishGuard</title>
+
+
+    <!-- =========================
+         FAVICON
+    ========================== -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/cropped-logo.png"
+    >
+
+
+    <!-- =========================
+         GOOGLE FONTS
+    ========================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Oxanium:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================
+         MAIN STYLESHEET
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body id="top">
+
+
+    <!-- =====================================================
+         NAVIGATION BAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img
+                src="assets/cropped-logo.png"
+                alt="PhishGuard Logo"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+
+                <span class="brand-name">
+                    PhishGuard
+                </span>
+
+                <span class="brand-subtitle">
+                    AI-Based Phishing & Scam Detection System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="analyze.html">
+                Analyze
+            </a>
+
+            <a
+                href="dashboard.html"
+                class="active"
+            >
+                Dashboard
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD PAGE
+    ====================================================== -->
+
+    <main class="dashboard-page">
+
+
+        <!-- =================================================
+             DASHBOARD HEADER
+        ================================================== -->
+
+        <section class="dashboard-header">
+
+            <div>
+
+                <p class="section-label">
+                    PHISHGUARD OVERVIEW
+                </p>
+
+                <h1>
+                    Security Dashboard
+                </h1>
+
+                <p class="dashboard-description">
+                    Overview of analyzed URLs, risk levels,
+                    machine learning classifications,
+                    and PhishGuard system activity.
+                </p>
+
+            </div>
+
+
+            <!-- =============================================
+                 DASHBOARD EXPORT
+            ============================================== -->
+
+            <div class="dashboard-export">
+
+                <button
+                    id="dashboard-export-button"
+                    class="dashboard-export-button"
+                    type="button"
+                >
+                    Export Dashboard
+                </button>
+
+
+                <div
+                    id="dashboard-export-menu"
+                    class="dashboard-export-menu"
+                    hidden
+                >
+
+                    <button
+                        id="export-dashboard-pdf"
+                        type="button"
+                    >
+                        Export as PDF
+                    </button>
+
+                    <button
+                        id="export-dashboard-csv"
+                        type="button"
+                    >
+                        Export as CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DASHBOARD ERROR MESSAGE
+        ================================================== -->
+
+        <div
+            id="dashboard-message"
+            class="dashboard-message"
+            aria-live="polite"
+        ></div>
+
+
+
+        <!-- =================================================
+             DASHBOARD LOADING STATE
+        ================================================== -->
+
+        <section
+            id="dashboard-loading"
+            class="dashboard-loading"
+        >
+
+            <div class="loading-spinner"></div>
+
+            <p>
+                Loading dashboard statistics...
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DASHBOARD CONTENT
+        ================================================== -->
+
+        <div
+            id="dashboard-content"
+            class="dashboard-content"
+            hidden
+        >
+
+
+            <!-- =============================================
+                 DASHBOARD STATISTIC CARDS
+            ============================================== -->
+
+            <section class="dashboard-stats-grid">
+
+
+                <!-- Total Analyses -->
+
+                <article
+                    class="dashboard-stat-card dashboard-total-card"
+                >
+
+                    <span class="dashboard-stat-label">
+                        Total Analyses
+                    </span>
+
+                    <strong
+                        id="total-analyses"
+                        class="dashboard-stat-value"
+                    >
+                        0
+                    </strong>
+
+                </article>
+
+
+
+                <!-- Low Risk -->
+
+                <article
+                    class="dashboard-stat-card dashboard-low-card"
+                >
+
+                    <span class="dashboard-stat-label">
+                        Low Risk
+                    </span>
+
+                    <strong
+                        id="low-count"
+                        class="dashboard-stat-value"
+                    >
+                        0
+                    </strong>
+
+                </article>
+
+
+
+                <!-- Medium Risk -->
+
+                <article
+                    class="dashboard-stat-card dashboard-medium-card"
+                >
+
+                    <span class="dashboard-stat-label">
+                        Medium Risk
+                    </span>
+
+                    <strong
+                        id="medium-count"
+                        class="dashboard-stat-value"
+                    >
+                        0
+                    </strong>
+
+                </article>
+
+
+
+                <!-- High Risk -->
+
+                <article
+                    class="dashboard-stat-card dashboard-high-card"
+                >
+
+                    <span class="dashboard-stat-label">
+                        High Risk
+                    </span>
+
+                    <strong
+                        id="high-count"
+                        class="dashboard-stat-value"
+                    >
+                        0
+                    </strong>
+
+                </article>
+
+
+
+                <!-- Critical Risk -->
+
+                <article
+                    class="dashboard-stat-card dashboard-critical-card"
+                >
+
+                    <span class="dashboard-stat-label">
+                        Critical Risk
+                    </span>
+
+                    <strong
+                        id="critical-count"
+                        class="dashboard-stat-value"
+                    >
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =============================================
+                 DASHBOARD CHARTS
+            ============================================== -->
+
+            <section class="dashboard-charts-grid">
+
+
+                <!-- Risk Level Distribution Chart -->
+
+                <article class="dashboard-chart-card">
+
+                    <div class="dashboard-chart-header">
+
+                        <h2>
+                            Risk Level Distribution
+                        </h2>
+
+                        <p>
+                            Distribution of analyzed URLs by
+                            final risk level.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-chart-container">
+
+                        <canvas
+                            id="risk-distribution-chart"
+                        ></canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ML Classification Chart -->
+
+                <article class="dashboard-chart-card">
+
+                    <div class="dashboard-chart-header">
+
+                        <h2>
+                            ML Classification Results
+                        </h2>
+
+                        <p>
+                            Machine learning classifications
+                            across all analyzed URLs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-chart-container">
+
+                        <canvas
+                            id="classification-chart"
+                        ></canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Analysis Activity Chart -->
+
+                <article
+                    class="dashboard-chart-card dashboard-activity-card"
+                >
+
+                    <div class="dashboard-chart-header">
+
+                        <h2>
+                            Analysis Activity
+                        </h2>
+
+                        <p>
+                            Number of URLs analyzed over time.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-chart-container">
+
+                        <canvas
+                            id="activity-chart"
+                        ></canvas>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =============================================
+                 RECENT ANALYSES
+            ============================================== -->
+
+            <section class="dashboard-recent-section">
+
+
+                <!-- Recent Analyses Header -->
+
+                <div class="dashboard-section-header">
+
+                    <div>
+
+                        <p class="section-label">
+                            RECENT ACTIVITY
+                        </p>
+
+                        <h2>
+                            Recent Analyses
+                        </h2>
+
+                        <p>
+                            Recent URL analysis activity.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="history.html"
+                        class="dashboard-history-link"
+                    >
+                        View Full History →
+                    </a>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     RECENT ANALYSES TABLE
+                ========================================== -->
+
+                <div
+                    id="dashboard-table-wrapper"
+                    class="dashboard-table-wrapper"
+                >
+
+                    <table class="dashboard-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>URL</th>
+
+                                <th>Risk Level</th>
+
+                                <th>Risk Score</th>
+
+                                <th>ML Result</th>
+
+                                <th>TI Status</th>
+
+                                <th>Date &amp; Time</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="dashboard-recent-list">
+
+                            <!-- JavaScript inserts rows here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     DASHBOARD EMPTY STATE
+                ========================================== -->
+
+                <div
+                    id="dashboard-empty"
+                    class="dashboard-empty"
+                    hidden
+                >
+
+                    <h3>
+                        No Analyses Yet
+                    </h3>
+
+                    <p>
+                        Analyze a URL to begin building your
+                        dashboard statistics.
+                    </p>
+
+                    <a
+                        href="analyze.html"
+                        class="primary-button"
+                    >
+                        Analyze a URL
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <p>
+                Terms & Conditions apply.
+            </p>
+
+            <a
+                href="#top"
+                class="back-to-top"
+            >
+                Back to Top ↑
+            </a>
+
+            <p>
+                Copyright © 2026 PhishGuard.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF -->
+    <script
+        src="https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js"
+    ></script>
+
+    <!-- jsPDF AutoTable -->
+    <script
+        src="https://unpkg.com/jspdf-autotable@5.0.9/dist/jspdf.plugin.autotable.min.js"
+    ></script>
+
+    <!-- Dashboard Logic -->
+    <script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>

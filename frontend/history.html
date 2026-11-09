@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analysis History | PhishGuard</title>
+
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/cropped-logo.png"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Oxanium:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body id="top">
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img
+                src="assets/cropped-logo.png"
+                alt="PhishGuard Logo"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+
+                <span class="brand-name">
+                    PhishGuard
+                </span>
+
+                <span class="brand-subtitle">
+                    AI-Based Phishing & Scam Detection System
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="analyze.html">
+                Analyze
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a
+                href="history.html"
+                class="active"
+            >
+                History
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         ANALYSIS HISTORY
+    ========================== -->
+
+    <main class="history-page">
+
+        <!-- History Header -->
+
+        <section class="history-header">
+
+            <div>
+
+                <p class="section-label">
+                    PHISHGUARD RECORDS
+                </p>
+
+                <h1>
+                    Analysis History
+                </h1>
+
+                <p class="history-description">
+                    Review URLs previously analysed by PhishGuard
+                    and their recorded risk assessment results.
+                </p>
+
+            </div>
+
+            <div class="history-count-card">
+
+                <span class="history-count-label">
+                    Saved Analyses
+                </span>
+
+                <strong id="history-count">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- History Controls -->
+
+        <section class="history-controls">
+
+            <!-- Search -->
+
+            <div class="history-search-wrapper">
+
+                <input
+                    type="search"
+                    id="history-search"
+                    class="history-search"
+                    placeholder="Search analysed URLs..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <!-- Risk Filter -->
+
+            <select
+                id="risk-filter"
+                class="history-filter"
+            >
+
+                <option value="all">
+                    All Risk Levels
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+                <option value="Critical">
+                    Critical
+                </option>
+
+            </select>
+
+            <!-- Export -->
+
+            <div class="history-export">
+
+                <button
+                    id="history-export-button"
+                    class="history-export-button"
+                    type="button"
+                >
+                    Export
+                </button>
+
+                <div
+                    id="history-export-menu"
+                    class="history-export-menu"
+                    hidden
+                >
+
+                    <button
+                        id="export-history-pdf"
+                        type="button"
+                    >
+                        Export as PDF
+                    </button>
+
+                    <button
+                        id="export-history-csv"
+                        type="button"
+                    >
+                        Export as CSV
+                    </button>
+
+                    <button
+                        id="export-history-json"
+                        type="button"
+                    >
+                        Export as JSON
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- History Message -->
+
+        <section
+            id="history-message"
+            class="history-message"
+            aria-live="polite"
+        ></section>
+
+
+        <!-- History Loading State -->
+
+        <section
+            id="history-loading"
+            class="history-loading"
+        >
+
+            <div class="loading-spinner"></div>
+
+            <p>
+                Loading analysis history...
+            </p>
+
+        </section>
+
+
+        <!-- History Empty State -->
+
+        <section
+            id="history-empty"
+            class="history-empty"
+            hidden
+        >
+
+            <h2>
+                No Analysis History Yet
+            </h2>
+
+            <p>
+                Analyse a URL first and the result will
+                automatically appear here.
+            </p>
+
+            <a
+                href="analyze.html"
+                class="primary-button"
+            >
+                Analyze a URL
+            </a>
+
+        </section>
+
+
+        <!-- History Records -->
+
+        <section
+            id="history-list"
+            class="history-list"
+        ></section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <p>
+                Terms & Conditions apply.
+            </p>
+
+            <a
+                href="#top"
+                class="back-to-top"
+            >
+                Back to Top ↑
+            </a>
+
+            <p>
+                Copyright © 2026 PhishGuard.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <!-- jsPDF -->
+    <script
+        src="https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js"
+    ></script>
+
+    <!-- jsPDF AutoTable -->
+    <script
+        src="https://unpkg.com/jspdf-autotable@5.0.9/dist/jspdf.plugin.autotable.min.js"
+    ></script>
+
+    <!-- History JavaScript -->
+    <script src="js/history.js"></script>
+
+</body>
+
+</html>

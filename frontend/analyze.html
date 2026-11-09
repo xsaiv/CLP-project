@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Analyze URL | PhishGuard
+    </title>
+
+    <!-- Oxanium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oxanium:wght@400;500;600;700;800&family=Oswald:wght@300;400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/cropped-logo.png">
+</head>
+
+
+<body id="top">
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <img
+                src="assets/cropped-logo.png"
+                alt="Phishing Detection Logo"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+                <span class="brand-name">PhishGuard</span>
+                <span class="brand-subtitle">AI-Based Phishing & Scam Detection System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a
+                href="analyze.html"
+                class="active"
+            >
+                Analyze
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         ANALYZE PAGE
+    ========================== -->
+
+    <main class="analyze-page">
+
+        <section class="analyze-container">
+
+            <div class="analyze-heading">
+
+                <div class="analyze-title-row">
+
+                    <img
+                        src="assets/url-icon.png"
+                        alt="URL analysis icon"
+                        class="analyze-link-icon"
+                    >
+
+                    <h1>
+                        Check a URL for Phishing Risk
+                    </h1>
+
+                </div>
+
+
+                <p>
+                    Enter a complete URL below to analyze it
+                    using machine learning, rule-based checks,
+                    and threat intelligence.
+                </p>
+
+            </div>
+
+
+            <!-- URL INPUT CARD -->
+
+            <div class="url-check-card">
+
+                <label
+                    for="url-input"
+                    class="url-label"
+                >
+                    URL to Analyze
+                </label>
+
+
+                <div class="url-input-row">
+
+                    <input
+                        type="url"
+                        id="url-input"
+                        class="url-input"
+                        placeholder="https://example.com"
+                        autocomplete="off"
+                        maxlength="2048"
+                    >
+
+                    <button
+                        type="button"
+                        class="analyze-button"
+                        id="analyze-button"
+                    >
+                        Analyze URL
+                    </button>
+                </div>
+                    <p
+                        id="analysis-message"
+                        class="analysis-message"
+                    ></p>
+
+                    <div
+                        id="loading-indicator"
+                        class="loading-indicator loading-hidden"
+                    >
+                        <div class="loading-spinner"></div>
+
+                        <span>
+                            Analyzing URL...
+                        </span>
+                    </div>
+
+            
+
+
+                <p class="url-help">
+                    URL must begin with
+                    <strong>http://</strong>
+                    or
+                    <strong>https://</strong>
+                </p>
+
+            </div>
+
+
+            <!-- ANALYSIS PROCESS -->
+
+            <section class="analysis-process">
+
+                <h2>
+                    How the Analysis Works
+                </h2>
+
+
+                <div class="process-grid">
+
+                    <div class="process-step">
+
+                        <div class="process-number">
+                            1
+                        </div>
+
+                        <div>
+                            <h3>
+                                Feature Extraction
+                            </h3>
+
+                            <p>
+                                Security-related characteristics
+                                are extracted from the submitted URL.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-step">
+
+                        <div class="process-number">
+                            2
+                        </div>
+
+                        <div>
+                            <h3>
+                                AI Detection
+                            </h3>
+
+                            <p>
+                                The machine-learning model evaluates
+                                URL features for phishing patterns.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-step">
+
+                        <div class="process-number">
+                            3
+                        </div>
+
+                        <div>
+                            <h3>
+                                Rule Analysis
+                            </h3>
+
+                            <p>
+                                Suspicious indicators such as IP
+                                addresses, obfuscation, and unusual
+                                URL structures are checked.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-step">
+
+                        <div class="process-number">
+                            4
+                        </div>
+
+                        <div>
+                            <h3>
+                                Threat Intelligence
+                            </h3>
+
+                            <p>
+                                The URL is checked against verified
+                                phishing intelligence from PhishTank.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-step">
+
+                        <div class="process-number">
+                            5
+                        </div>
+
+                        <div>
+                            <h3>
+                                Final Risk
+                            </h3>
+
+                            <p>
+                                The detection results are combined
+                                into a final risk level and
+                                recommended action.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULT AREA PLACEHOLDER -->
+
+            <section
+                class="analysis-results results-hidden"
+                id="results-section"
+            >
+
+                <div class="results-heading">
+                    <h2>
+                        Analysis Results
+                    </h2>
+
+                    <p class="analyzed-url" id="result-url">
+                        https://example.com
+                    </p>
+                </div>
+
+
+                <!-- FINAL RISK SUMMARY -->
+
+                <div class="risk-summary risk-high" id="risk-summary">
+
+                    <div class="risk-main">
+
+                        <span class="risk-label">
+                            FINAL RISK
+                        </span>
+
+                        <h3 class="risk-level" id="risk-level">
+                            HIGH
+                        </h3>
+
+                        <p class="risk-action">
+                            Recommended Action:
+                            <strong id="risk-action">
+                                Strong Warning
+                            </strong>
+                        </p>
+
+                    </div>
+
+
+                    <div class="risk-score-area">
+
+                        <span class="risk-score" id="risk-score">
+                            68.75
+                        </span>
+
+                        <span class="risk-score-max">
+                            / 100
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT CARDS -->
+
+                <div class="result-cards">
+
+
+                    <!-- MACHINE LEARNING -->
+
+                    <article class="result-card">
+
+                        <div class="result-card-header">
+
+                            <img
+                                src="assets/ai-detection.png"
+                                alt="Machine learning icon"
+                                class="result-card-icon"
+                            >
+
+                            <div>
+                                <p class="result-category">
+                                    DETECTION LAYER
+                                </p>
+
+                                <h3>
+                                    Machine Learning
+                                </h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                ML Score
+                            </span>
+
+                            <strong class="metric-value" id="ml-score">
+                                100%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                Classification
+                            </span>
+
+                            <span class="status-badge status-danger" id="ml-classification">
+                                Phishing
+                            </span>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                Decision Threshold
+                            </span>
+
+                            <strong class="metric-value" id="ml-threshold">
+                                70%
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- RULE ANALYSIS -->
+
+                    <article class="result-card">
+
+                        <div class="result-card-header">
+
+                            <img
+                                src="assets/rule-analysis.png"
+                                alt="Rule analysis icon"
+                                class="result-card-icon"
+                            >
+
+                            <div>
+                                <p class="result-category">
+                                    SECURITY CHECKS
+                                </p>
+
+                                <h3>
+                                    Rule-Based Analysis
+                                </h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                Rule Score
+                            </span>
+
+                            <strong class="metric-value" id="rule-score">
+                                35 / 100
+                            </strong>
+
+                        </div>
+
+
+                        <div class="rule-findings">
+
+                            <p class="findings-title">
+                                Findings
+                            </p>
+
+                            <ul id="rule-findings">
+
+                                <li>
+                                    Waiting for analysis...
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- THREAT INTELLIGENCE -->
+
+                    <article class="result-card">
+
+                        <div class="result-card-header">
+
+                            <img
+                                src="assets/ti.png"
+                                alt="Threat intelligence icon"
+                                class="result-card-icon"
+                            >
+
+                            <div>
+                                <p class="result-category">
+                                    THREAT INTELLIGENCE
+                                </p>
+
+                                <h3>
+                                    PhishTank
+                                </h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                Status
+                            </span>
+
+                            <span class="status-badge status-neutral" id="ti-status">
+                                Not Found
+                            </span>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label">
+                                TI Score
+                            </span>
+
+                            <strong class="metric-value" id="ti-score">
+                                0 / 100
+                            </strong>
+
+                        </div>
+
+
+                        <div class="result-metric">
+
+                            <span class="metric-label" id="ti-target">
+                                Target
+                            </span>
+
+                            <strong class="metric-value" id="ti-target">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <p>
+                Terms & Conditions apply.
+            </p>
+
+            <a
+                href="#top"
+                class="back-to-top"
+            >
+                Back to Top ↑
+            </a>
+
+            <p>
+                Copyright © 2026 PhishGuard.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/analyze.js"></script>
+
+</body>
+
+</html>

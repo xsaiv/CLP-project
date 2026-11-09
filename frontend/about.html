@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>About | PhishGuard</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/cropped-logo.png"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Oxanium:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+    <link rel="icon" href="assets/cropped-logo.png">
+
+</head>
+
+
+<body id="top">
+
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img
+                src="assets/cropped-logo.png"
+                alt="PhishGuard Logo"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+
+                <span class="brand-name">
+                    PhishGuard
+                </span>
+
+                <span class="brand-subtitle">
+                    AI-Based Phishing & Scam Detection System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="analyze.html">
+                Analyze
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a
+                href="about.html"
+                class="active"
+            >
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         ABOUT PAGE
+    ========================== -->
+
+    <main class="about-background">
+        <div class="about-page">
+
+            <!-- ABOUT HERO -->
+
+            <section class="about-hero">
+
+                <p class="section-label">
+                    ABOUT PHISHGUARD
+                </p>
+
+                <h1>
+                    Intelligent URL Analysis for Safer Browsing
+                </h1>
+
+                <p class="about-intro">
+                    PhishGuard is an AI-based phishing and scam
+                    detection system designed to analyze suspicious
+                    URLs using machine learning, rule-based security
+                    checks, and threat intelligence.
+                </p>
+
+            </section>
+
+
+
+            <!-- WHAT PHISHGUARD DOES -->
+
+            <section class="about-section">
+
+                <h2>
+                    What PhishGuard Does
+                </h2>
+
+                <p>
+                    PhishGuard examines submitted URLs using multiple
+                    detection techniques rather than relying on a
+                    single method. The system combines machine
+                    learning, security rules, and PhishTank threat
+                    intelligence to produce a final risk score,
+                    risk level, and recommended action.
+                </p>
+
+            </section>
+
+
+
+            <!-- HOW DETECTION WORKS -->
+
+            <section class="about-section">
+
+                <h2>
+                    How Detection Works
+                </h2>
+
+
+                <div class="about-feature-grid">
+
+
+                    <!-- ML -->
+
+                    <div class="about-feature-card">
+
+                        <h3>
+                            Machine Learning
+                        </h3>
+
+                        <p>
+                            A Logistic Regression model analyzes
+                            17 URL-based features to generate an
+                            ML phishing score and classification.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RULE ENGINE -->
+
+                    <div class="about-feature-card">
+
+                        <h3>
+                            Rule-Based Analysis
+                        </h3>
+
+                        <p>
+                            Security rules inspect indicators such
+                            as IP-based domains, HTTP usage,
+                            suspicious TLDs, obfuscation, URL length,
+                            subdomains, digits, and special
+                            characters.
+                        </p>
+
+                    </div>
+
+
+                    <!-- THREAT INTELLIGENCE -->
+
+                    <div class="about-feature-card">
+
+                        <h3>
+                            Threat Intelligence
+                        </h3>
+
+                        <p>
+                            Submitted URLs are checked against a
+                            local verified PhishTank feed to identify
+                            known phishing URLs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RISK CLASSIFICATION -->
+
+            <section class="about-section">
+
+                <h2>
+                    Risk Classification
+                </h2>
+
+
+                <div class="about-risk-grid">
+
+
+                    <div class="about-risk-item risk-low">
+
+                        <strong>
+                            Low
+                        </strong>
+
+                        <span>
+                            0–29
+                        </span>
+
+                        <p>
+                            Allow
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-risk-item risk-medium">
+
+                        <strong>
+                            Medium
+                        </strong>
+
+                        <span>
+                            30–59
+                        </span>
+
+                        <p>
+                            Warn
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-risk-item risk-high">
+
+                        <strong>
+                            High
+                        </strong>
+
+                        <span>
+                            60–79
+                        </span>
+
+                        <p>
+                            Strong Warning
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-risk-item risk-critical">
+
+                        <strong>
+                            Critical
+                        </strong>
+
+                        <span>
+                            80–100
+                        </span>
+
+                        <p>
+                            Block
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- OVERALL RISK SCORE -->
+
+            <section class="about-section">
+
+                <h2>
+                    How the Overall Risk Score Is Calculated
+                </h2>
+
+                <p>
+                    PhishGuard does not rely on a single detection method.
+                    The final risk score combines the results of machine
+                    learning, rule-based analysis, and threat intelligence
+                    to provide a more complete assessment of a submitted URL.
+                </p>
+
+
+                <div class="about-score-grid">
+
+                    <!-- Machine Learning -->
+
+                    <article class="about-score-card">
+
+                        <span class="about-score-weight">
+                            60%
+                        </span>
+
+                        <h3>
+                            Machine Learning Score
+                        </h3>
+
+                        <p>
+                            The machine learning model analyzes URL
+                            characteristics and estimates the likelihood
+                            that the submitted URL is phishing.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Rule-Based Detection -->
+
+                    <article class="about-score-card">
+
+                        <span class="about-score-weight">
+                            25%
+                        </span>
+
+                        <h3>
+                            Rule-Based Score
+                        </h3>
+
+                        <p>
+                            The rule engine checks for suspicious URL
+                            characteristics such as IP-based domains,
+                            missing HTTPS, obfuscation, unusual digits,
+                            special characters, and suspicious TLDs.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Threat Intelligence -->
+
+                    <article class="about-score-card">
+
+                        <span class="about-score-weight">
+                            15%
+                        </span>
+
+                        <h3>
+                            Threat Intelligence Score
+                        </h3>
+
+                        <p>
+                            PhishGuard compares the submitted URL against
+                            verified phishing information from the local
+                            PhishTank threat-intelligence feed.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Risk Formula -->
+
+                <div class="about-formula-card">
+
+                    <p class="section-label">
+                        FINAL RISK FORMULA
+                    </p>
+
+                    <div class="about-formula">
+
+                        <span>
+                            Overall Risk Score
+                        </span>
+
+                        <strong>
+                            =
+                        </strong>
+
+                        <span>
+                            (ML Score × 60)
+                        </span>
+
+                        <strong>
+                            +
+                        </strong>
+
+                        <span>
+                            (Rule Score × 0.25)
+                        </span>
+
+                        <strong>
+                            +
+                        </strong>
+
+                        <span>
+                            (Threat Intelligence Score × 0.15)
+                        </span>
+
+                    </div>
+
+                    <p class="about-formula-note">
+                        The machine learning score is represented on a
+                        0–1 scale, while the rule and threat-intelligence
+                        scores use a 0–100 scale. The weighted values are
+                        combined to produce a final score between 0 and 100.
+                    </p>
+
+                </div>
+
+
+                <!-- Why Multiple Layers Matter -->
+
+                <div class="about-score-explanation">
+
+                    <h3>
+                        Why Multiple Detection Layers Matter
+                    </h3>
+
+                    <p>
+                        Different phishing URLs may be detected in different
+                        ways. A malicious URL may not contain obvious
+                        rule-based indicators, but it may still be identified
+                        by the machine learning model or match a verified
+                        phishing entry in threat intelligence. Combining
+                        multiple detection layers helps PhishGuard make a
+                        more balanced final risk assessment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SYSTEM ARCHITECTURE -->
+
+            <section class="about-section">
+
+                <h2>
+                    System Architecture
+                </h2>
+
+                <p>
+                    The current system uses a web-based frontend
+                    connected to a FastAPI backend running on Ubuntu.
+                    The backend coordinates URL feature extraction,
+                    machine-learning analysis, rule-based security
+                    checks, PhishTank threat-intelligence lookup,
+                    and final risk scoring.
+                </p>
+
+            </section>
+
+
+
+            <!-- DISCLAIMER -->
+
+            <section class="about-section about-disclaimer">
+
+                <h2>
+                    Important Notice
+                </h2>
+
+                <p>
+                    PhishGuard provides automated security analysis
+                    to support decision-making. A low-risk result
+                    does not guarantee that a URL is completely
+                    safe, and users should continue following safe
+                    browsing practices.
+                </p>
+
+            </section>
+
+        </div>
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <p>
+                Terms & Conditions apply.
+            </p>
+
+            <a
+                href="#top"
+                class="back-to-top"
+            >
+                Back to Top ↑
+            </a>
+
+            <p>
+                Copyright © 2026 PhishGuard.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>
