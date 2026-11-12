@@ -6,10 +6,47 @@ from sqlalchemy import (
     Float,
     Integer,
     String,
-    Text
+    Text,
+    Boolean
 )
 
 from app.database.database import Base
+
+
+class User(Base):
+    """
+    Registered PhishGuard user account.
+
+    Passwords are never stored directly.
+    Only a secure password hash is stored.
+    """
+
+    __tablename__ = "users"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    username = Column(
+        String(50),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    password_hash = Column(
+        String(255),
+        nullable=False
+    )
+
+    is_active = Column(
+        Boolean,
+        default=True,
+        nullable=False
+    )
+
 
 
 class AnalysisResult(Base):
