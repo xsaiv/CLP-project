@@ -2,7 +2,7 @@ import json
 
 from sqlalchemy.orm import Session
 
-from app.database.models import AnalysisResult
+from app.database.models import (AnalysisResult, User)
 
 
 def save_analysis_result(
@@ -177,3 +177,43 @@ def get_dashboard_statistics(
 
         "recent_analyses": recent_analyses
     }
+
+def get_user_by_username(
+    db,
+    username: str
+):
+    """
+    Return a user matching the supplied username.
+    """
+
+    return (
+        db.query(User)
+        .filter(
+            User.username == username
+        )
+        .first()
+    )
+
+
+def create_user(
+    db,
+    username: str,
+    password_hash: str
+):
+    """
+    Create and store a new PhishGuard user.
+    """
+
+    user = User(
+        username=username,
+        password_hash=password_hash,
+        is_active=True
+    )
+
+    db.add(user)
+
+    db.commit()
+
+    db.refresh(user)
+
+    return user

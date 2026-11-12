@@ -1,4 +1,21 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+class UserCreate(BaseModel):
+    """
+    Registration data submitted by a new user.
+    """
+
+    username: str = Field(
+        ...,
+        min_length=3,
+        max_length=50
+    )
+
+    password: str = Field(
+        ...,
+        min_length=8,
+        max_length=128
+    )
 
 
 class UserResponse(BaseModel):

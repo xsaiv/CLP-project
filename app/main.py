@@ -10,6 +10,15 @@ from app.schemas.url_schema import (
     URLAnalysisResponse
 )
 
+from app.schemas.user_schema import (
+    UserCreate,
+    UserResponse
+)
+
+from app.services.auth_service import (
+    hash_password
+)
+
 from app.services.analyzer import (
     analyze_url
 )
@@ -20,10 +29,13 @@ from app.database.database import (
 )
 
 import json
+
 from app.database.crud import (
+    create_user,
     get_analysis_history,
-    save_analysis_result,
     get_dashboard_statistics,
+    get_user_by_username,
+    save_analysis_result
 )
 
 from app.schemas.history_schema import AnalysisHistoryItem
@@ -267,3 +279,53 @@ def analyze_url_endpoint(
             )
         ) from error
 
+# =========================================================
+# USER REGISTRATION
+# =========================================================
+
+
+@app.post(
+    "/auth/register",
+    response_model=UserResponse,
+    status_code=201
+)
+def register_user(
+    request: UserCreate
+):
+    """
+    Register a new PhishGuard user account.
+    """
+
+    db = SessionLocal()
+
+    try:
+
+        username = request.username.strip()
+
+        existing_user = get_user_by_username(
+            db=db,
+            username=username
+        )
+
+        if existing_user:
+
+            raise HTTPException(
+                status_code=409,
+                detail="Username already exists."
+            )
+
+        password_hash = hash_password(
+            request.password
+        )
+
+        user = create_user(
+            db=db,
+            username=username,
+            password_hash=password_hash
+        )
+
+        return user
+
+    finally:
+
+        db.close()
