@@ -32,6 +32,8 @@ from app.schemas.dashboard_schema import (
     DashboardStatisticsResponse,
 )
 
+from app.services.url_validator import validate_url
+
 app = FastAPI(
     title=(
         "AI-Based Phishing and "
@@ -226,11 +228,21 @@ def analyze_url_endpoint(
     rule-based detection, threat intelligence,
     and final risk scoring.
     """
+    try:
+
+        validated_url = validate_url(request.url)
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
 
     try:
 
         result = analyze_url(
-            request.url
+            validated_url
         )
 
         db = SessionLocal()
@@ -254,3 +266,4 @@ def analyze_url_endpoint(
                 "analysing the URL"
             )
         ) from error
+

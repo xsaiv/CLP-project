@@ -2,8 +2,7 @@ from typing import List
 
 from pydantic import (
     BaseModel,
-    Field,
-    field_validator
+    Field
 )
 
 
@@ -14,35 +13,8 @@ class URLAnalysisRequest(BaseModel):
 
     url: str = Field(
         ...,
-        min_length=1,
-        max_length=2048,
         description="URL to analyse for phishing risk"
     )
-
-    @field_validator("url")
-    @classmethod
-    def validate_url(cls, value):
-        value = value.strip()
-
-        if not value:
-            raise ValueError(
-                "URL cannot be empty"
-            )
-
-        if " " in value:
-            raise ValueError(
-                "URL cannot contain spaces"
-            )
-
-        if not (
-            value.lower().startswith("http://")
-            or value.lower().startswith("https://")
-        ):
-            raise ValueError(
-                "URL must start with http:// or https://"
-            )
-
-        return value
 
 
 class URLAnalysisResponse(BaseModel):
