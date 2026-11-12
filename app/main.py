@@ -12,11 +12,15 @@ from app.schemas.url_schema import (
 
 from app.schemas.user_schema import (
     UserCreate,
-    UserResponse
+    UserResponse,
+    UserLogin,
+    TokenResponse
 )
 
 from app.services.auth_service import (
-    hash_password
+    hash_password,
+    create_access_token,
+    verify_password
 )
 
 from app.services.analyzer import (
@@ -325,6 +329,69 @@ def register_user(
         )
 
         return user
+
+    finally:
+
+        db.close()
+# =========================================================
+# USER LOGIN
+# =========================================================
+
+
+@app.post(
+    "/auth/login",
+    response_model=TokenResponse
+)
+def login_user(
+    request: UserLogin
+):
+    """
+    Authenticate a PhishGuard user and return a JWT token.
+    """
+
+    db = SessionLocal()
+
+    try:
+
+        username = request.username.strip()
+
+        user = get_user_by_username(
+            db=db,
+            username=username
+        )
+
+        if not user:
+
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid username or password."
+            )
+
+        if not verify_password(
+            request.password,
+            user.password_hash
+        ):
+
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid username or password."
+            )
+
+        if not user.is_active:
+
+            raise HTTPException(
+                status_code=403,
+                detail="User account is inactive."
+            )
+
+        access_token = create_access_token(
+            user.username
+        )
+
+        return {
+            "access_token": access_token,
+            "token_type": "bearer"
+        }
 
     finally:
 

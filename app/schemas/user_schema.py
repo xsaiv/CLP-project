@@ -1,5 +1,8 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from pydantic import BaseModel, ConfigDict, Field
+
+
 class UserCreate(BaseModel):
     """
     Registration data submitted by a new user.
@@ -18,6 +21,15 @@ class UserCreate(BaseModel):
     )
 
 
+class UserLogin(BaseModel):
+    """
+    Login credentials submitted by a user.
+    """
+
+    username: str
+    password: str
+
+
 class UserResponse(BaseModel):
     """
     Public user information returned by the API.
@@ -30,3 +42,12 @@ class UserResponse(BaseModel):
     model_config = ConfigDict(
         from_attributes=True
     )
+
+
+class TokenResponse(BaseModel):
+    """
+    JWT access token returned after successful login.
+    """
+
+    access_token: str
+    token_type: str
