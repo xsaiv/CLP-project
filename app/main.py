@@ -1,7 +1,8 @@
 from fastapi import (
     FastAPI,
     HTTPException,
-    Query
+    Query,
+    Depends
 )
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -50,6 +51,10 @@ from app.schemas.dashboard_schema import (
 
 from app.services.url_validator import validate_url
 
+from app.auth_dependencies import (
+    get_current_user
+)
+
 app = FastAPI(
     title=(
         "AI-Based Phishing and "
@@ -96,10 +101,9 @@ def health_check():
     response_model=list[AnalysisHistoryItem]
 )
 def get_history(
-    limit: int = Query(
-        default=100,
-        ge=1,
-        le=500
+    limit: int = 100,
+    current_user = Depends(
+        get_current_user
     )
 ):
     db = SessionLocal()
@@ -153,7 +157,11 @@ def get_history(
     "/dashboard/stats",
     response_model=DashboardStatisticsResponse
 )
-def get_dashboard_stats():
+def get_dashboard_stats(
+    current_user = Depends(
+        get_current_user
+    )
+):
 
     db = SessionLocal()
 
