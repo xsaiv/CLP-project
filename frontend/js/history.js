@@ -825,8 +825,25 @@ async function loadHistory() {
 
         const response =
             await fetch(
-                `${API_BASE_URL}/history?limit=100`
+                `${API_BASE_URL}/history?limit=100`,
+                {
+                    headers: 
+                        getAuthHeaders()
+                }
             );
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            clearAuthToken();
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
 
 
         // Stop if the backend returns an unsuccessful response.

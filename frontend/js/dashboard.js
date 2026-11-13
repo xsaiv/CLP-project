@@ -1718,8 +1718,25 @@ async function loadDashboard() {
 
         const response =
             await fetch(
-                `${API_BASE_URL}/dashboard/stats`
+                `${API_BASE_URL}/dashboard/stats`,
+                {
+                    headers:
+                        getAuthHeaders()
+                }
             );
+        
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            clearAuthToken();
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
 
 
         if (!response.ok) {

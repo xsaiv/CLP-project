@@ -112,32 +112,38 @@ h3,
 .nav-links {
     display: flex;
     align-items: center;
-
     gap: 35px;
 }
 
-.nav-links a {
-    padding-bottom: 6px;
+.nav-links a,
+.nav-logout-button {
+    display: inline-block;
+    margin: 0;
+    padding: 0 0 6px;
 
     font-family: "Anton", sans-serif;
     font-size: 18px;
-
-    color: #cbd5e1;
-
-    text-decoration: none;
-
+    font-weight: 400;
+    line-height: normal;
     letter-spacing: 0.4px;
 
-    transition: 0.2s;
+    color: #cbd5e1;
+    background: none;
+    border: none;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-logout-button:hover {
     color: #38bdf8;
 }
 
 .nav-links a.active {
     color: #38bdf8;
-
     border-bottom: 2px solid #38bdf8;
 }
 
@@ -1416,8 +1422,6 @@ h3,
 }
 
 
-
-
 /* =========================================================
    20. HISTORY PAGE
    ========================================================= */
@@ -1776,6 +1780,21 @@ h3,
     color: #38bdf8;
 }
 
+/* ---------- History Typography Refinements ---------- */
+
+.history-url {
+    font-weight: 300;
+}
+
+.history-detail-block h3,
+.history-detail-block p,
+.history-rule-list li,
+.history-no-findings,
+.history-details summary {
+    font-weight: 400;
+}
+
+
 /* =========================================================
    21. DASHBOARD PAGE
    ========================================================= */
@@ -1794,6 +1813,10 @@ h3,
 /* ---------- Dashboard Header ---------- */
 
 .dashboard-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
     margin-bottom: 35px;
 }
 
@@ -2231,18 +2254,6 @@ h3,
     color: #9fb0bf;
 }
 
-/* ---------- Dashboard Header ---------- */
-
-.dashboard-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-
-    gap: 30px;
-
-    margin-bottom: 35px;
-}
-
 
 /* ---------- Dashboard Export ---------- */
 
@@ -2401,11 +2412,35 @@ input:focus-visible {
     /* Navigation */
 
     .navbar {
-        padding: 18px 25px;
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .logo-image {
+        width: 70px;
+        height: 70px;
+    }
+
+    .brand-name {
+        font-size: 26px;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
     }
 
     .nav-links {
-        gap: 18px;
+        width: 100%;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    .nav-links a,
+    .nav-logout-button {
+        font-size: 15px;
     }
 
 
@@ -2527,6 +2562,21 @@ input:focus-visible {
         flex-direction: column;
     }
 
+    /* ---------- Login ---------- */
+
+    .login-page {
+        padding: 40px 24px;
+    }
+
+    .login-card {
+        max-width: 520px;
+        padding: 32px;
+    }
+
+    .login-card h1 {
+        font-size: 36px;
+    }
+
 
 }
 
@@ -2579,7 +2629,8 @@ input:focus-visible {
         gap: 12px 18px;
     }
 
-    .nav-links a {
+    .nav-links a,
+    .nav-logout-button {
         font-size: 16px;
     }
 
@@ -2688,7 +2739,6 @@ input:focus-visible {
     }
 
 
-
     /* ---------- History Page ---------- */
 
     .history-page {
@@ -2786,6 +2836,43 @@ input:focus-visible {
         width: 100%;
     }
 
+    /* ---------- Login ---------- */
+
+    .login-page {
+        padding: 24px 16px;
+        align-items: flex-start;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+    }
+
+    .login-card p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .login-card input {
+        font-size: 16px;
+        padding: 12px 13px;
+    }
+
+    .login-card .primary-button {
+        width: 100%;
+        padding: 13px 18px;
+    }
+
+    .login-card a {
+        display: inline-block;
+        margin-top: 4px;
+    }
 
 
     /* ---------- Footer ---------- */
@@ -2807,22 +2894,54 @@ input:focus-visible {
 }
 
 
-/* ---------- History Typography Refinements ---------- */
+/* =========================================================
+   26. LOGIN PAGE
+   ========================================================= */
 
-.history-url {
-    font-weight: 300;
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
 }
 
-.history-detail-block h3 {
-    font-weight: 400;
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 36px;
+    background: #0c2233;
+    border: 1px solid #17394f;
+    border-radius: 16px;
 }
 
-.history-detail-block p,
-.history-rule-list li,
-.history-no-findings {
-    font-weight: 400;
+.login-card h1 {
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
 }
 
-.history-details summary {
-    font-weight: 400;
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px 14px;
+}
+
+#login-message {
+    margin-top: 18px;
+}
+
+.login-card a,
+.login-card a:visited {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.login-card a:hover {
+    color: #ffffff;
 }
