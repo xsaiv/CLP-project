@@ -2,8 +2,14 @@ from fastapi import (
     FastAPI,
     HTTPException,
     Query,
-    Depends
+    Depends,
+    Request
 )
+
+import logging
+
+from fastapi.responses import JSONResponse
+
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.schemas.url_schema import (
@@ -55,6 +61,19 @@ from app.auth_dependencies import (
     get_current_user
 )
 
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+
+logger = logging.getLogger(
+    "phishguard"
+)
+
+def get_http_request(
+    request: Request
+):
+    return request
+
 app = FastAPI(
     title=(
         "AI-Based Phishing and "
@@ -66,6 +85,18 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
+
+limiter = Limiter(
+    key_func=get_remote_address
+)
+
+app.state.limiter = limiter
+
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+
 allowed_origins = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
@@ -244,8 +275,10 @@ def get_dashboard_stats(
     "/analyze/url",
     response_model=URLAnalysisResponse
 )
+@limiter.limit("20/minute")
 def analyze_url_endpoint(
-    request: URLAnalysisRequest
+    analysis_request: URLAnalysisRequest,
+    request=Depends(get_http_request)
 ):
     """
     Analyse a submitted URL using machine learning,
@@ -254,7 +287,7 @@ def analyze_url_endpoint(
     """
     try:
 
-        validated_url = validate_url(request.url)
+        validated_url = validate_url(analysis_request.url)
 
     except ValueError as error:
 
@@ -301,8 +334,10 @@ def analyze_url_endpoint(
     response_model=UserResponse,
     status_code=201
 )
+@limiter.limit("5/minute")
 def register_user(
-    request: UserCreate
+    user_data: UserCreate,
+    request=Depends(get_http_request)
 ):
     """
     Register a new PhishGuard user account.
@@ -312,7 +347,7 @@ def register_user(
 
     try:
 
-        username = request.username.strip()
+        username = user_data.username.strip()
 
         existing_user = get_user_by_username(
             db=db,
@@ -327,7 +362,7 @@ def register_user(
             )
 
         password_hash = hash_password(
-            request.password
+            user_data.password
         )
 
         user = create_user(
@@ -350,8 +385,10 @@ def register_user(
     "/auth/login",
     response_model=TokenResponse
 )
+@limiter.limit("5/minute")
 def login_user(
-    request: UserLogin
+    login_data: UserLogin,
+    request=Depends(get_http_request)
 ):
     """
     Authenticate a PhishGuard user and return a JWT token.
@@ -361,7 +398,7 @@ def login_user(
 
     try:
 
-        username = request.username.strip()
+        username = login_data.username.strip()
 
         user = get_user_by_username(
             db=db,
@@ -376,7 +413,7 @@ def login_user(
             )
 
         if not verify_password(
-            request.password,
+            login_data.password,
             user.password_hash
         ):
 
@@ -404,3 +441,24 @@ def login_user(
     finally:
 
         db.close()
+
+
+
+@app.exception_handler(Exception)
+async def generic_exception_handler(
+    request: Request,
+    exc: Exception
+):
+    logger.exception(
+        "Unhandled server error during %s %s",
+        request.method,
+        request.url.path
+    )
+
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail":
+                "An unexpected server error occurred."
+        }
+    )
