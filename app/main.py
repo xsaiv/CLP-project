@@ -6,8 +6,6 @@ from fastapi import (
     Request
 )
 
-import logging
-
 from fastapi.responses import JSONResponse
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -65,8 +63,8 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-logger = logging.getLogger(
-    "phishguard"
+from app.logging_config import (
+    logger
 )
 
 def get_http_request(
@@ -356,6 +354,11 @@ def register_user(
 
         if existing_user:
 
+            logger.warning(
+                "Duplicate registration attempt: %s",
+                username
+            )
+
             raise HTTPException(
                 status_code=409,
                 detail="Username already exists."
@@ -369,6 +372,11 @@ def register_user(
             db=db,
             username=username,
             password_hash=password_hash
+        )
+
+        logger.info(
+            "User registration successful: %s",
+            username
         )
 
         return user
@@ -407,6 +415,11 @@ def login_user(
 
         if not user:
 
+            logger.warning(
+                "Failed login attempt for username: %s",
+                username
+            )
+
             raise HTTPException(
                 status_code=401,
                 detail="Invalid username or password."
@@ -417,6 +430,11 @@ def login_user(
             user.password_hash
         ):
 
+            logger.warning(
+                "Failed login attempt for username: %s",
+                username
+            )
+
             raise HTTPException(
                 status_code=401,
                 detail="Invalid username or password."
@@ -424,12 +442,22 @@ def login_user(
 
         if not user.is_active:
 
+            logger.warning(
+                "Inactive account login attempt: %s",
+                username
+            )
+
             raise HTTPException(
                 status_code=403,
                 detail="User account is inactive."
             )
 
         access_token = create_access_token(
+            user.username
+        )
+
+        logger.info(
+            "Successful login: %s",
             user.username
         )
 

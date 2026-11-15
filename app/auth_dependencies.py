@@ -21,6 +21,10 @@ from app.services.auth_service import (
     decode_access_token
 )
 
+from app.logging_config import (
+    logger
+)
+
 
 bearer_scheme = HTTPBearer(
     auto_error=False
@@ -39,6 +43,10 @@ def get_current_user(
 
     if credentials is None:
 
+        logger.warning(
+            "Protected endpoint accessed without authentication"
+        )
+
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required.",
@@ -56,6 +64,10 @@ def get_current_user(
 
 
     if not username:
+
+        logger.warning(
+            "Invalid or expired authentication token received"
+        )
 
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -78,6 +90,10 @@ def get_current_user(
 
         if not user:
 
+            logger.warning(
+                "Authenticated token refers to a user that no longer exists"
+            )
+
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Authenticated user no longer exists.",
@@ -88,6 +104,11 @@ def get_current_user(
 
 
         if not user.is_active:
+
+            logger.warning(
+                "Inactive authenticated user attempted protected access: %s",
+                user.username
+            )
 
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
