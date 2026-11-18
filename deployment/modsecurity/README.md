@@ -27,18 +27,16 @@ Relevant ModSecurity transactions are recorded in:
 
 ## Local Test Rule
 
-A temporary controlled rule with ID 100001 is used to verify that ModSecurity is inspecting requests and writing security events.
+The temporary local rule ID 100001 was used during initial ModSecurity verification and is no longer loaded after CRS was successfully enabled.
 
-The rule triggers when:
+## OWASP Core Rule Set
 
-modsec_test=1
+The OWASP Core Rule Set is enabled through:
 
-is supplied as a query parameter.
+Include /usr/share/modsecurity-crs/owasp-crs.load
 
-The rule logs the event but does not block the request.
+CRS is currently operating while ModSecurity remains in DetectionOnly mode.
 
-## OWASP CRS
+Controlled XSS and SQL injection test requests were used to confirm that CRS rules detect suspicious traffic and record events in the ModSecurity audit log.
 
-The OWASP Core Rule Set is intentionally not enabled during this phase.
-
-CRS will be installed and configured during Week 8 Day 4.
+Blocking and false-positive tuning are intentionally deferred to the next deployment phase.
