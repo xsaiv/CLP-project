@@ -40,3 +40,32 @@ CRS is currently operating while ModSecurity remains in DetectionOnly mode.
 Controlled XSS and SQL injection test requests were used to confirm that CRS rules detect suspicious traffic and record events in the ModSecurity audit log.
 
 Blocking and false-positive tuning are intentionally deferred to the next deployment phase.
+
+## CRS Enforcement
+
+After verification in DetectionOnly mode, ModSecurity was changed to
+SecRuleEngine On.
+
+Normal PhishGuard requests were tested before and after enforcement.
+
+Controlled XSS and SQL injection requests were detected by OWASP CRS and
+blocked by the WAF, while normal application traffic remained accessible.
+
+The ModSecurity audit log is used to review CRS rule matches and blocking
+decisions.
+
+False-positive tuning is performed using targeted rule exclusions rather
+than modifying the OWASP CRS rules directly.
+
+No application-specific CRS exclusions were required during the initial
+normal-traffic regression test.
+
+## Reverse Proxy Client Information
+
+Nginx forwards client information to FastAPI using X-Real-IP and
+X-Forwarded-For headers.
+
+Uvicorn accepts proxy headers only from the local Nginx proxy at 127.0.0.1.
+This allows application security controls such as rate limiting and security
+logging to use proxied client information without trusting arbitrary remote
+proxy headers.
