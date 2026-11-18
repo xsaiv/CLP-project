@@ -1,0 +1,16 @@
+[Unit]
+Description=PhishGuard FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=sarah
+Group=sarah
+WorkingDirectory=/home/sarah/CLP-project
+EnvironmentFile=/home/sarah/CLP-project/.env
+ExecStart=/home/sarah/CLP-project/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
