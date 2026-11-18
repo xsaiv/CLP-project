@@ -69,3 +69,17 @@ Uvicorn accepts proxy headers only from the local Nginx proxy at 127.0.0.1.
 This allows application security controls such as rate limiting and security
 logging to use proxied client information without trusting arbitrary remote
 proxy headers.
+
+## Standalone Deployment Verification
+
+PhishGuard was tested after a full Ubuntu reboot to verify that the application can operate without manually starting the backend or using VS Code Live Server.
+
+The FastAPI backend is managed by systemd and automatically starts at boot. Nginx serves the frontend over HTTPS and proxies API requests to FastAPI on 127.0.0.1:8000.
+
+The application was successfully accessed through https://phishguard.local after reboot.
+
+Post-reboot regression testing confirmed that Home, Analyze, Login, Dashboard, History, Logout, and export functionality remained operational.
+
+UFW remained active with OpenSSH and Nginx Full allowed, while FastAPI port 8000 remained accessible only from localhost.
+
+ModSecurity with OWASP CRS remained enabled after reboot. Controlled XSS and SQL injection requests were blocked with HTTP 403 responses while legitimate application traffic remained accessible.
