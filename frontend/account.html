@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Account | PhishGuard</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/cropped-logo.png"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Oxanium:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css?v=5"
+    >
+
+</head>
+
+<body>
+
+    <main class="login-page">
+    
+        <section class="login-card">
+    
+            <p class="section-label">
+                PHISHGUARD ACCOUNT
+            </p>
+    
+            <h1>Account</h1>
+    
+            <p>
+                Log in to access your personal Security Dashboard and
+                Analysis History, or create a new PhishGuard account.
+            </p>
+    
+    
+            <!-- ========================================== -->
+            <!-- LOGIN VIEW -->
+            <!-- ========================================== -->
+    
+            <div id="account-login-view">
+    
+                <h2>Log In</h2>
+    
+                <form id="account-login-form">
+    
+                    <label for="account-login-username">
+                        Username
+                    </label>
+    
+                    <input
+                        id="account-login-username"
+                        type="text"
+                        required
+                        autocomplete="username"
+                    >
+    
+                    <label for="account-login-password">
+                        Password
+                    </label>
+    
+                    <input
+                        id="account-login-password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                    >
+    
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Log In
+                    </button>
+    
+                </form>
+    
+                <button
+                    type="button"
+                    id="show-register-button"
+                    class="primary-button"
+                >
+                    Create Account
+                </button>
+    
+                <div
+                    id="account-login-message"
+                    aria-live="polite"
+                ></div>
+    
+            </div>
+    
+    
+            <!-- ========================================== -->
+            <!-- CREATE ACCOUNT VIEW -->
+            <!-- hidden until Create Account is clicked -->
+            <!-- ========================================== -->
+    
+            <div
+                id="account-register-view"
+                hidden
+            >
+    
+                <h2>Create Account</h2>
+    
+                <form id="account-register-form">
+    
+                    <label for="account-register-username">
+                        Username
+                    </label>
+    
+                    <input
+                        id="account-register-username"
+                        type="text"
+                        required
+                        autocomplete="username"
+                    >
+    
+                    <label for="account-register-password">
+                        Password
+                    </label>
+    
+                    <input
+                        id="account-register-password"
+                        type="password"
+                        required
+                        autocomplete="new-password"
+                    >
+    
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Create Account
+                    </button>
+    
+                </form>
+    
+                <div
+                    id="account-register-message"
+                    aria-live="polite"
+                ></div>
+    
+            </div>
+    
+    
+            <!-- ========================================== -->
+            <!-- AUTHENTICATED USER VIEW -->
+            <!-- ========================================== -->
+    
+            <div
+                id="account-authenticated"
+                hidden
+            >
+    
+                <h2>Your Account</h2>
+    
+                <p>
+                    Username:
+                    <strong id="account-username"></strong>
+                </p>
+    
+                <p>
+                    Status:
+                    <strong>Authenticated</strong>
+                </p>
+    
+                <button
+                    type="button"
+                    id="account-logout-button"
+                    class="primary-button"
+                >
+                    Log Out
+                </button>
+    
+            </div>
+    
+    
+            <!-- ========================================== -->
+            <!-- ALWAYS AVAILABLE -->
+            <!-- ========================================== -->
+    
+            <a
+                href="index.html"
+                class="account-home-link"
+            >
+                ← Go to Home
+            </a>
+    
+        </section>
+    
+    </main>
+         
+
+          
+
+        
+
+    <script src="js/auth.js"></script>
+    <script src="js/account.js"></script>
+
+</body>
+
+</html>

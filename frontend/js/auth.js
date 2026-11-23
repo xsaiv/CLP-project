@@ -6,6 +6,8 @@
 const AUTH_TOKEN_KEY =
     "phishguard_access_token";
 
+const AUTH_USERNAME_KEY =
+    "phishguard_username";
 
 // Store JWT for the current browser session.
 function saveAuthToken(token) {
@@ -16,6 +18,24 @@ function saveAuthToken(token) {
     );
 }
 
+
+// Store the authenticated username for the current browser session.
+function saveAuthUsername(username) {
+
+    sessionStorage.setItem(
+        AUTH_USERNAME_KEY,
+        username
+    );
+}
+
+
+// Retrieve the authenticated username.
+function getAuthUsername() {
+
+    return sessionStorage.getItem(
+        AUTH_USERNAME_KEY
+    );
+}
 
 // Retrieve current JWT.
 function getAuthToken() {
@@ -31,6 +51,10 @@ function clearAuthToken() {
 
     sessionStorage.removeItem(
         AUTH_TOKEN_KEY
+    );
+
+    sessionStorage.removeItem(
+        AUTH_USERNAME_KEY
     );
 }
 
@@ -68,7 +92,7 @@ function requireAuthentication() {
     if (!isAuthenticated()) {
 
         window.location.href =
-            "login.html";
+            "account.html";
 
         return false;
     }
@@ -83,5 +107,5 @@ function logoutUser() {
     clearAuthToken();
 
     window.location.href =
-        "login.html";
+        "account.html";
 }

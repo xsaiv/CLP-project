@@ -1733,7 +1733,7 @@ async function loadDashboard() {
             clearAuthToken();
 
             window.location.href =
-                "login.html";
+                "account.html";
 
             return;
         }

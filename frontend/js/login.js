@@ -85,6 +85,10 @@ loginForm.addEventListener(
                 data.access_token
             );
 
+            saveAuthUsername(
+                usernameInput.value.trim()
+            );
+
 
             window.location.href =
                 "dashboard.html";

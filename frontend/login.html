@@ -1,110 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Login | PhishGuard</title>
-
-    <link
-        rel="icon"
-        type="image/png"
-        href="assets/cropped-logo.png"
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&family=Oxanium:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
-
+    <meta http-equiv="refresh" content="0; url=account.html">
+    <title>Redirecting...</title>
 </head>
-
-
 <body>
+    <p>Redirecting to <a href="account.html">Account</a>...</p>
 
-    <main class="login-page">
-
-        <section class="login-card">
-
-            <p class="section-label">
-                SECURE ACCESS
-            </p>
-
-            <h1>
-                Login to PhishGuard
-            </h1>
-
-            <p>
-                Sign in to access the Security Dashboard
-                and Analysis History.
-            </p>
-
-
-            <form id="login-form">
-
-                <label for="login-username">
-                    Username
-                </label>
-
-                <input
-                    id="login-username"
-                    type="text"
-                    required
-                    autocomplete="username"
-                >
-
-
-                <label for="login-password">
-                    Password
-                </label>
-
-                <input
-                    id="login-password"
-                    type="password"
-                    required
-                    autocomplete="current-password"
-                >
-
-
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
-                    Login
-                </button>
-
-            </form>
-
-
-            <div
-                id="login-message"
-                aria-live="polite"
-            ></div>
-
-
-            <a href="index.html">
-                ← Back to Home
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <script src="js/auth.js"></script>
-    <script src="js/login.js"></script>
-
+    <script>
+        window.location.replace("account.html");
+    </script>
 </body>
-
 </html>

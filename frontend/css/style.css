@@ -2945,3 +2945,31 @@ input:focus-visible {
 .login-card a:hover {
     color: #ffffff;
 }
+/* Account page - smaller Create Account switch button */
+#show-register-button {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* Account page - force Create Account button to stay small */
+.login-card #show-register-button {
+    width: auto;
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* Account Create Account compact button */
+.login-page .login-card #show-register-button {
+    width: fit-content !important;
+    min-width: 0 !important;
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    display: inline-block !important;
+}
+
+/* Space between Account page buttons */
+#account-login-form .primary-button {
+    margin-bottom: 10px;
+}

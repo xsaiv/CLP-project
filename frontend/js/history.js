@@ -843,7 +843,7 @@ async function loadHistory() {
             clearAuthToken();
 
             window.location.href =
-                "login.html";
+                "account.html";
 
             return;
         }
