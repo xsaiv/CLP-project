@@ -132,10 +132,10 @@ function getRiskClass(riskLevel) {
 
 // Convert one analysis record into a cleaner
 // export-friendly structure.
-function prepareExportRecord(record) {
+function prepareExportRecord(record, index) {
 
     return {
-        id: record.id,
+        number: index + 1,
 
         url: record.url,
 
@@ -281,7 +281,7 @@ function exportHistoryAsCsv() {
 
 
     const headers = [
-        "Analysis ID",
+        "#",
         "URL",
         "Timestamp",
         "ML Score",
@@ -300,14 +300,17 @@ function exportHistoryAsCsv() {
 
     const rows =
         analysisHistory.map(
-            record => {
+            (record, index) => {
 
                 const prepared =
-                    prepareExportRecord(record);
+                    prepareExportRecord(
+		        record,
+                        index
+                    );
 
 
                 return [
-                    prepared.id,
+                    prepared.number,
                     prepared.url,
                     prepared.timestamp,
                     prepared.ml_score,
@@ -403,9 +406,9 @@ function exportHistoryAsPdf() {
 
     const tableRows =
         analysisHistory.map(
-            record => [
+            (record, index) => [
 
-                record.id,
+                index + 1,
 
                 record.url,
 
@@ -575,7 +578,7 @@ function createRuleFindings(findings) {
 
 
 // Build the HTML for one saved analysis record.
-function createHistoryCard(record) {
+function createHistoryCard(record, index) {
 
     const riskClass =
         getRiskClass(record.risk_level);
@@ -593,7 +596,7 @@ function createHistoryCard(record) {
                 <div class="history-url-section">
 
                     <span class="history-id">
-                        Analysis #${record.id}
+                        Analysis #${index + 1}
                     </span>
 
                     <h2 class="history-url">

@@ -215,8 +215,8 @@ async function analyzeURL() {
                     method: "POST",
 
                     headers: {
-                        "Content-Type":
-                            "application/json"
+                        "Content-Type": "application/json",
+                        ...getAuthHeaders()
                     },
 
                     body: JSON.stringify({

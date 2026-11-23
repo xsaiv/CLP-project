@@ -7,7 +7,8 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    Boolean
+    Boolean,
+    ForeignKey,
 )
 
 from app.database.database import Base
@@ -57,6 +58,13 @@ class AnalysisResult(Base):
     id = Column(
         Integer,
         primary_key=True,
+        index=True
+    )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
         index=True
     )
 

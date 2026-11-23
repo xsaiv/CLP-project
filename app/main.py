@@ -56,7 +56,8 @@ from app.schemas.dashboard_schema import (
 from app.services.url_validator import validate_url
 
 from app.auth_dependencies import (
-    get_current_user
+    get_current_user,
+    get_optional_current_user
 )
 
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -140,6 +141,7 @@ def get_history(
     try:
         records = get_analysis_history(
             db=db,
+            user_id=current_user.id,
             limit=limit
         )
 
@@ -198,6 +200,7 @@ def get_dashboard_stats(
 
         statistics = get_dashboard_statistics(
             db=db,
+            user_id=current_user.id,
             recent_limit=10
         )
 
@@ -276,7 +279,8 @@ def get_dashboard_stats(
 @limiter.limit("20/minute")
 def analyze_url_endpoint(
     analysis_request: URLAnalysisRequest,
-    request=Depends(get_http_request)
+    request=Depends(get_http_request),
+    current_user=Depends(get_optional_current_user)
 ):
     """
     Analyse a submitted URL using machine learning,
@@ -300,15 +304,21 @@ def analyze_url_endpoint(
             validated_url
         )
 
-        db = SessionLocal()
+        if current_user is not None:
 
-        try:
-            save_analysis_result(
-                db=db,
-                result=result
-            )
-        finally:
-            db.close()
+            db = SessionLocal()
+
+            try:
+
+                save_analysis_result(
+                    db=db,
+                    result=result,
+                    user_id=current_user.id
+                )
+
+            finally:
+
+                db.close()
 
         return result
 

@@ -778,11 +778,11 @@ function exportDashboardAsCsv() {
 
 
     recent.forEach(
-        record => {
+        (record, index) => {
 
             lines.push(
                 [
-                    record.id,
+                    index + 1,
                     record.url,
                     record.timestamp,
                     record.ml_score_percent,
@@ -1043,9 +1043,9 @@ function exportDashboardAsPdf() {
 
     const recentRows =
         recent.map(
-            record => [
+            (record, index) => [
 
-                record.id,
+                index + 1,
 
                 record.url,
 
@@ -1592,7 +1592,7 @@ function createActivityChart(activityData) {
 // =========================================================
 
 
-function createRecentAnalysisRow(record) {
+function createRecentAnalysisRow(record, index) {
 
     const riskClass =
         getRiskClass(record.risk_level);
@@ -1601,7 +1601,7 @@ function createRecentAnalysisRow(record) {
         <tr>
 
             <td>
-                ${record.id}
+                ${index + 1}
             </td>
 
             <td class="dashboard-table-url">

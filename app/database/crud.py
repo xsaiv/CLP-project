@@ -7,10 +7,12 @@ from app.database.models import (AnalysisResult, User)
 
 def save_analysis_result(
     db: Session,
-    result: dict
+    result: dict,
+    user_id:int
 ) -> AnalysisResult:
 
     analysis_record = AnalysisResult(
+        user_id=user_id,
         url=result["url"],
 
         ml_score=result["ml_score"],
@@ -43,10 +45,14 @@ def save_analysis_result(
 
 def get_analysis_history(
     db: Session,
+    user_id: int,
     limit: int = 100
 ):
     records = (
         db.query(AnalysisResult)
+        .filter(
+            AnalysisResult.user_id == user_id
+        )
         .order_by(
             AnalysisResult.timestamp.desc()
         )
@@ -58,15 +64,20 @@ def get_analysis_history(
 
 def get_dashboard_statistics(
     db: Session,
+    user_id: int,
     recent_limit: int = 10
 ):
-    total_analyses = (
+    user_query = (
         db.query(AnalysisResult)
-        .count()
+        .filter(
+            AnalysisResult.user_id == user_id
+        )
     )
 
+    total_analyses = user_query.count()
+
     low_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
             AnalysisResult.risk_level == "Low"
         )
@@ -74,7 +85,7 @@ def get_dashboard_statistics(
     )
 
     medium_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
             AnalysisResult.risk_level == "Medium"
         )
@@ -82,7 +93,7 @@ def get_dashboard_statistics(
     )
 
     high_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
             AnalysisResult.risk_level == "High"
         )
@@ -90,7 +101,7 @@ def get_dashboard_statistics(
     )
 
     critical_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
             AnalysisResult.risk_level == "Critical"
         )
@@ -98,25 +109,23 @@ def get_dashboard_statistics(
     )
 
     legitimate_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
-            AnalysisResult.ml_classification
-            == "Legitimate"
+            AnalysisResult.ml_classification == "Legitimate"
         )
         .count()
     )
 
     phishing_count = (
-        db.query(AnalysisResult)
+        user_query
         .filter(
-            AnalysisResult.ml_classification
-            == "Phishing"
+            AnalysisResult.ml_classification == "Phishing"
         )
         .count()
     )
 
     recent_analyses = (
-        db.query(AnalysisResult)
+        user_query
         .order_by(
             AnalysisResult.timestamp.desc()
         )
@@ -125,7 +134,7 @@ def get_dashboard_statistics(
     )
 
     all_analyses = (
-        db.query(AnalysisResult)
+        user_query
         .order_by(
             AnalysisResult.timestamp.asc()
         )

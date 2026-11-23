@@ -122,3 +122,22 @@ def get_current_user(
     finally:
 
         db.close()
+
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(
+        bearer_scheme
+    )
+):
+    """
+    Return the authenticated user when a valid Bearer token
+    is supplied.
+
+    Return None when no authentication token is supplied.
+
+    Invalid or expired supplied tokens are still rejected.
+    """
+
+    if credentials is None:
+        return None
+
+    return get_current_user(credentials)
