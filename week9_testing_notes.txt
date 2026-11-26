@@ -1,0 +1,22 @@
+Week 9 Security Testing
+
+Testing environment:
+- Target: PhishGuard
+- Target hostname: phishguard.local
+- Backend: FastAPI/Uvicorn
+- Reverse proxy: Nginx
+- WAF: ModSecurity + OWASP CRS
+- Firewall: UFW
+- Protocol: HTTPS
+
+Testing scope:
+- Network reconnaissance
+- Port/service exposure
+- HTTPS/Nginx behaviour
+- Authentication/authorization
+- Input validation
+- WAF behaviour
+- Rate limiting
+- Logging
+
+Testing is performed only against my own controlled PhishGuard environment.
