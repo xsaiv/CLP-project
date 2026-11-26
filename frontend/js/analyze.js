@@ -160,14 +160,32 @@ async function analyzeURL() {
     }
 
 
-    // Require explicit http:// or https://
+    // Validate URL format and require HTTP/HTTPS
+    let parsedURL;
+
+    try {
+
+        parsedURL = new URL(url);
+
+    } catch (error) {
+
+        showMessage(
+            "Please enter a valid URL, including http:// or https://",
+            "error"
+        );
+
+        urlInput.focus();
+
+        return;
+    }
+
     if (
-        !url.startsWith("http://") &&
-        !url.startsWith("https://")
+        parsedURL.protocol !== "http:" &&
+        parsedURL.protocol !== "https:"
     ) {
 
         showMessage(
-            "URL must begin with http:// or https://",
+            "Only HTTP and HTTPS URLs are supported.",
             "error"
         );
 
