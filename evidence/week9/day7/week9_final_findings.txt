@@ -1,0 +1,37 @@
+WEEK 9 FINAL SECURITY AND EVALUATION FINDINGS
+=============================================
+
+Confirmed Strengths
+-------------------
+
+1. FastAPI is restricted to localhost and is not directly reachable from the testing machine.
+
+2. Nginx provides the external HTTP/HTTPS interface.
+
+3. ModSecurity and OWASP CRS provide web application firewall protection.
+
+4. A scoped ModSecurity exclusion allows legitimate IP-based URL analysis without globally disabling the relevant CRS protection.
+
+5. Unexpected Host headers are rejected.
+
+6. Security headers including HSTS, X-Frame-Options and X-Content-Type-Options are enabled.
+
+7. Swagger documentation and OpenAPI endpoints are restricted from external access.
+
+8. Authentication-protected resources reject invalid or missing credentials.
+
+9. Login rate limiting successfully returns HTTP 429 after repeated attempts.
+
+10. User analysis history remains isolated between accounts.
+
+11. The deployed phishing-detection model achieved:
+    Accuracy: 99.64%
+    Precision: 99.99%
+    Recall: 99.22%
+    F1-score: 99.60%
+
+12. The held-out test set contained 42,990 samples with zero group overlap with the training set.
+
+13. The deployed production model was verified as identical to the reproduced trained model using SHA-256 comparison.
+
+14. Local URL-analysis performance averaged approximately 0.0510 seconds across 10 successful requests.

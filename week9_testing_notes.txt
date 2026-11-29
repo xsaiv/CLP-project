@@ -646,3 +646,65 @@ The deployed model is identical to the model trained using the documented groupe
 DAY 6 SUMMARY
 
 Day 6 evaluated PhishGuard's phishing-detection effectiveness and runtime performance. The production model was evaluated using labelled test data at the deployed threshold of 0.70. Accuracy, precision, recall, F1-score and confusion-matrix results were calculated. False-positive and false-negative cases were reviewed to identify model limitations. Performance testing also confirmed that the deployed analysis endpoint responded successfully with low latency.
+
+============================================================
+WEEK 9 – DAY 7 RESULTS
+Final Regression Testing and Evaluation Documentation
+============================================================
+
+1. Full Application Regression
+Expected:
+Core PhishGuard functionality should remain operational after Week 9 security hardening and testing.
+
+Actual:
+Home, Account, registration, login, URL analysis, IP-based URL analysis, Dashboard, History, exports and logout were regression-tested.
+
+Status:
+PASS
+
+
+2. Security Regression
+Expected:
+Previously implemented security controls should remain effective.
+
+Actual:
+Host-header validation, security headers, restricted API documentation, backend-port isolation and authentication rate limiting remained operational.
+
+Status:
+PASS
+
+
+3. Evaluation Material
+Actual:
+Final evaluation material was prepared, including:
+- Confusion matrix
+- Detection performance graph
+- Latency graph
+- Detection metrics table
+- Performance table
+- Findings
+- Limitations
+
+Status:
+PASS
+
+
+4. Evidence Review
+Actual:
+Week 9 technical evidence and screenshots were reviewed and organized for use in the final thesis and demonstration.
+
+Status:
+PASS
+
+
+5. GitHub Review
+Actual:
+Week 9 scripts, evaluation evidence and testing notes were reviewed before the final commit and push.
+
+Status:
+PASS
+
+
+DAY 7 SUMMARY
+
+Day 7 completed the final Week 9 regression and documentation process. Core application functionality and previously implemented security controls were retested after hardening. Evaluation graphs, tables, findings and limitations were prepared for the final thesis. Evidence was organized and the project repository was reviewed to ensure the final technical state was documented and reproducible.

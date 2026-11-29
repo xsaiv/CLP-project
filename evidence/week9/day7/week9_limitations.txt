@@ -1,0 +1,27 @@
+PHISHGUARD – IDENTIFIED LIMITATIONS
+===================================
+
+1. False Negatives
+The production model incorrectly classified 154 phishing samples as legitimate in the held-out evaluation set. Although overall recall remained high at 99.22%, these cases demonstrate that the classifier cannot detect every phishing pattern.
+
+2. Feature-Based Detection
+The machine-learning model is based primarily on URL-derived lexical and structural features. Phishing pages with URL characteristics similar to legitimate websites may therefore be more difficult to detect.
+
+3. Threshold Trade-Off
+PhishGuard uses a production ML threshold of 0.70. This threshold provides very high precision and a very low false-positive count, but threshold selection involves a trade-off between false positives and false negatives.
+
+4. Threat-Intelligence Dependency
+Threat-intelligence detection depends on available threat data. Newly created phishing URLs may not yet appear in external or local threat-intelligence sources.
+
+5. Local Deployment
+The current deployment is designed for a controlled local/academic environment using phishguard.local and a locally managed HTTPS certificate. A public production deployment would require publicly trusted certificates, public DNS and additional infrastructure considerations.
+
+6. Performance Scope
+Latency testing was performed within the local virtualized deployment environment. The measured response times therefore do not represent latency across a public Internet deployment.
+
+7. Dataset Generalisation
+Evaluation performance reflects the labelled dataset used in the project. Results on future or substantially different phishing campaigns may vary.
+
+8. Security Scanners
+Automated vulnerability scanners can produce version-based or context-dependent findings. Scanner output must therefore be manually validated rather than treated automatically as confirmed vulnerabilities.
+

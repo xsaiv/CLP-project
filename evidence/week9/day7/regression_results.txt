@@ -1,0 +1,24 @@
+WEEK 9 DAY 7 – FINAL REGRESSION TESTING
+========================================
+
+1. Backend service running                  PASS
+2. Nginx service running                    PASS
+3. Nginx configuration valid                PASS
+4. Home page                                PASS
+5. Account guest view                       PASS
+6. Account registration                     PASS
+7. Account login                            PASS
+8. Legitimate URL analysis                  PASS
+9. IP-based URL analysis                    PASS
+10. Invalid URL validation                  PASS
+11. Dashboard                               PASS
+12. History                                 PASS
+13. Export functionality                    PASS
+14. Logout                                  PASS
+15. Correct Host header                     PASS
+16. Unexpected Host rejected                PASS
+17. Security headers                        PASS
+18. /docs externally restricted             PASS
+19. /openapi.json externally restricted     PASS
+20. Backend port 8000 inaccessible          PASS
+21. Login rate limiting                     PASS
