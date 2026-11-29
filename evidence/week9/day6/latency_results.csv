@@ -1,0 +1,11 @@
+url,status_code,latency_seconds
+https://example.com,200,0.056797698000082164
+https://www.wikipedia.org,200,0.05105152000032831
+https://www.google.com,200,0.05010894499991991
+https://www.github.com,200,0.04922094300036406
+https://www.microsoft.com,200,0.05256784900029743
+https://1.1.1.1,200,0.04907187899971177
+https://www.python.org,200,0.052817330999459955
+https://www.cloudflare.com,200,0.049368001999937405
+https://www.bbc.com,200,0.05001262400037376
+https://www.apple.com,200,0.04930090200014092

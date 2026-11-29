@@ -1,0 +1,12 @@
+Week 9 Day 6 - Phishing Detection Evaluation
+==========================================
+Production threshold: 0.7
+Test samples: 42990
+Accuracy: 0.9964
+Precision: 0.9999
+Recall: 0.9922
+F1: 0.9960
+True Negatives: 23282
+False Positives: 2
+False Negatives: 154
+True Positives: 19552

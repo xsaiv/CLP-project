@@ -522,3 +522,127 @@ Day 5 focused on correlating security logs, running Kali vulnerability scans, re
 Confirmed findings involving missing security headers, public API documentation endpoints, unexpected Host headers and information disclosure were remediated successfully. Version-based nginx and OpenSSH CVE findings were manually reviewed and were not treated as confirmed vulnerabilities because the installed Ubuntu packages were already at the current repository candidate versions.
 
 Regression testing confirmed that PhishGuard remained functional after hardening.
+
+============================================================
+WEEK 9 – DAY 6 RESULTS
+Phishing Detection Evaluation and Performance Testing
+============================================================
+
+1. Labelled Test Dataset
+
+Expected:
+Evaluate the production phishing-detection model using labelled test data.
+
+Actual:
+The cleaned labelled dataset contained 235,795 samples.
+A grouped 80/20 split produced 42,990 test samples.
+
+Test distribution:
+Legitimate: 23,284
+Phishing: 19,706
+
+Production threshold:
+0.70
+
+Status:
+PASS
+
+
+2. Detection Metrics
+
+Actual:
+Accuracy: 0.9964
+Precision: 0.9999
+Recall: 0.9922
+F1-score: 0.9960
+
+Status:
+PASS
+
+
+3. Confusion Matrix
+
+Actual:
+True Negatives: 23,282
+False Positives: 2
+False Negatives: 154
+True Positives: 19,552
+
+Status:
+PASS
+
+
+4. False Positive Analysis
+
+Actual:
+Only 2 legitimate samples were incorrectly classified as phishing.
+
+The false-positive phishing probabilities were approximately:
+0.771775
+0.736737
+
+Observation:
+The model produced a very low false-positive rate.
+
+Status:
+PASS
+
+
+5. False Negative Analysis
+
+Actual:
+154 phishing samples were incorrectly classified as legitimate.
+
+False-negative phishing probability statistics:
+Mean: 0.158636
+Median: 0.032114
+Maximum: 0.695608
+
+Observation:
+Most false negatives were not positioned immediately below the 0.70 threshold. Many received relatively low phishing scores, suggesting that some phishing samples contain feature patterns that resemble legitimate URLs.
+
+Status:
+PASS WITH OBSERVATION
+
+
+6. Latency and Performance Evaluation
+
+Expected:
+The deployed URL-analysis endpoint should process requests with low response latency.
+
+Actual:
+10 test URLs were submitted.
+All 10 requests returned HTTP 200.
+
+Minimum latency: 0.0491 seconds
+Maximum latency: 0.0568 seconds
+Average latency: 0.0510 seconds
+Median latency: 0.0501 seconds
+
+Status:
+PASS
+
+7. Held-Out Test Set Verification
+
+Expected:
+The deployed production model should be confirmed as the model trained using the documented group-aware train/test split.
+
+Actual:
+The model was reproduced using GroupShuffleSplit with:
+- Test size: 20%
+- Random state: 42
+- Training rows: 192,805
+- Testing rows: 42,990
+- Group overlap: 0
+
+The reproduced candidate model and deployed production model produced identical SHA-256 hashes.
+
+Status:
+PASS
+
+Conclusion:
+The deployed model is identical to the model trained using the documented grouped split. Therefore, the 42,990-sample Day 6 evaluation set was held out from model training.
+
+DAY 6 SUMMARY
+
+Day 6 evaluated PhishGuard's phishing-detection effectiveness and runtime performance. The production model was evaluated using labelled test data at the deployed threshold of 0.70. Accuracy, precision, recall, F1-score and confusion-matrix results were calculated. False-positive and false-negative cases were reviewed to identify model limitations. Performance testing also confirmed that the deployed analysis endpoint responded successfully with low latency.
