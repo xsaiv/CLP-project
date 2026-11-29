@@ -385,3 +385,140 @@ Day 4 focused on controlled attack-style testing and WAF verification. PhishGuar
 Rate limiting successfully returned HTTP 429 after repeated failed login attempts, and client IP forwarding was confirmed in both Nginx and backend logs.
 
 A new hardening finding was identified: Nginx accepted an unexpected Host header and still served the PhishGuard homepage. This will be reviewed and remediated during Day 5 hardening.
+
+============================================================
+WEEK 9 – DAY 5 RESULTS
+Vulnerability Scanning, Remediation and Retesting
+============================================================
+
+1. Logging Correlation
+Expected:
+Security events should be traceable across Nginx, ModSecurity and backend logs.
+
+Actual:
+Suspicious requests were visible in Nginx and ModSecurity logs.
+Requests blocked by the WAF did not reach FastAPI.
+
+Status:
+PASS
+
+
+2. Kali Vulnerability Scanning
+Expected:
+Nmap and Nikto should identify possible security findings for manual review.
+
+Actual:
+Nmap and Nikto scans were completed and findings were manually reviewed.
+
+Status:
+PASS
+
+
+3. Scanner CVE Review
+Finding:
+Nmap/Vulners reported multiple possible nginx and OpenSSH CVEs based on version strings.
+
+Actual:
+Ubuntu package verification showed nginx and openssh-server were already at the current repository candidate versions.
+
+Status:
+FALSE POSITIVE / UNVERIFIED VERSION-BASED MATCHES
+
+
+4. Security Headers
+Finding:
+X-Frame-Options, Strict-Transport-Security and X-Content-Type-Options were missing.
+
+Action:
+Added the headers through Nginx.
+
+Retest:
+All three headers were present in the HTTPS response.
+
+Status:
+FIXED
+
+
+5. Public API Documentation
+Finding:
+The /docs and /openapi.json endpoints were externally accessible.
+
+Action:
+Restricted external access through Nginx.
+
+Retest:
+External requests were blocked.
+
+Status:
+FIXED
+
+
+6. Host Header Validation
+Finding:
+Unexpected Host headers previously returned the PhishGuard homepage.
+
+Action:
+Configured default Nginx server blocks to reject unexpected hostnames.
+
+Retest:
+Unexpected Host header was rejected while phishguard.local continued returning HTTP 200.
+
+Status:
+FIXED
+
+
+7. Nginx Information Disclosure
+Finding:
+The full nginx version was previously visible.
+
+Action:
+Reduced server version disclosure.
+
+Retest:
+Nikto reported only "Server: nginx".
+
+Status:
+FIXED
+
+
+8. Nikto Retest
+Expected:
+Previously identified security-header findings should no longer appear.
+
+Actual:
+Nikto no longer reported the missing security headers.
+The scan later reached its HTTP read-error limit.
+
+Status:
+PASS WITH OBSERVATION
+
+
+9. WAF False-Positive Retest
+Expected:
+Legitimate IP-based URL analysis should continue working.
+
+Actual:
+IP-based URL analysis remained functional.
+
+Status:
+PASS
+
+
+10. Rate Limiting
+Expected:
+Repeated failed login attempts should eventually return HTTP 429.
+
+Actual:
+Rate limiting continued to return HTTP 429 after repeated failed attempts.
+
+Status:
+PASS
+
+
+DAY 5 SUMMARY
+
+Day 5 focused on correlating security logs, running Kali vulnerability scans, reviewing scanner findings, remediating confirmed weaknesses and retesting the system.
+
+Confirmed findings involving missing security headers, public API documentation endpoints, unexpected Host headers and information disclosure were remediated successfully. Version-based nginx and OpenSSH CVE findings were manually reviewed and were not treated as confirmed vulnerabilities because the installed Ubuntu packages were already at the current repository candidate versions.
+
+Regression testing confirmed that PhishGuard remained functional after hardening.

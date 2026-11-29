@@ -1,0 +1,17 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-29 16:34 EST
+Nmap scan report for 192.168.56.117
+Host is up (0.00036s latency).
+
+PORT    STATE SERVICE
+80/tcp  open  http
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+|_http-title: Did not follow redirect to https://phishguard.local/
+443/tcp open  https
+| http-security-headers: 
+|   Strict_Transport_Security: 
+|_    HSTS not configured in HTTPS Server
+|_http-title: 403 Forbidden
+MAC Address: 08:00:27:3D:2B:68 (PCS Systemtechnik/Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.32 seconds
