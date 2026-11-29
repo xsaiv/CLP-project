@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Sun, 29 Nov 2026 01:29:37 GMT
+Content-Type: text/html
+Content-Length: 5268
+Last-Modified: Mon, 23 Nov 2026 01:46:52 GMT
+Connection: keep-alive
+ETag: "6b039b0c-1494"
+Accept-Ranges: bytes
+

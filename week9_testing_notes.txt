@@ -20,3 +20,147 @@ Testing scope:
 - Logging
 
 Testing is performed only against my own controlled PhishGuard environment.
+
+============================================================
+WEEK 9 – DAY 2 RESULTS
+Web and Authentication Security Testing
+============================================================
+
+1. HTTPS Access
+Expected:
+PhishGuard should respond successfully through HTTPS.
+
+Actual:
+HTTPS responded successfully through Nginx.
+
+Status:
+PASS
+
+
+2. HTTP to HTTPS Redirect
+Expected:
+HTTP should redirect to HTTPS.
+
+Actual:
+HTTP traffic redirected to HTTPS.
+
+Status:
+PASS
+
+
+3. Unsupported HTTP Methods
+Expected:
+Unnecessary HTTP methods should be rejected.
+
+Actual:
+OPTIONS = 405
+TRACE = 405
+PUT = 403
+DELETE = 403
+
+Status:
+PASS
+
+
+4. Invalid Path
+Expected:
+Invalid paths should return a controlled error without exposing internal information.
+
+Actual:
+Invalid path returned a controlled response with no stack trace or sensitive information.
+
+Status:
+PASS
+
+
+5. Public API Documentation
+Expected:
+Record the current deployment behaviour.
+
+Actual:
+/docs = HTTP 200 OK
+/openapi.json = HTTP 200 OK
+
+Status:
+FINDING
+
+Note:
+Both endpoints are currently publicly accessible and will be reviewed during the later hardening stage.
+
+
+6. Authentication Testing
+Expected:
+Valid credentials should succeed and invalid credentials should be rejected.
+
+Actual:
+Valid login succeeded.
+Incorrect password was rejected with 401.
+Nonexistent username was rejected with 401.
+Missing or invalid login fields returned controlled 4xx responses.
+
+Status:
+PASS
+
+
+7. Malformed JSON
+Expected:
+Malformed JSON should be rejected safely.
+
+Actual:
+HTTP 400 Bad Request.
+
+Status:
+PASS
+
+
+8. Protected Endpoints Without JWT
+Expected:
+Dashboard and History should reject unauthenticated requests.
+
+Actual:
+Unauthorized requests were rejected with 401.
+
+Status:
+PASS
+
+
+9. Invalid JWT
+Expected:
+Fake or malformed JWT tokens should be rejected.
+
+Actual:
+Invalid JWT requests returned 401 Unauthorized.
+
+Status:
+PASS
+
+
+10. Valid JWT
+Expected:
+A valid JWT should allow access to protected endpoints.
+
+Actual:
+JWT was successfully retrieved and stored.
+Token length = 129 characters.
+Dashboard and History accepted the valid token.
+
+Status:
+PASS
+
+
+11. Rate Limiting
+Expected:
+Repeated failed login attempts should eventually be limited.
+
+Actual:
+Rate limiting was tested and the endpoint returned the expected controlled rate-limit response.
+
+Status:
+PASS
+
+
+DAY 2 SUMMARY
+
+Day 2 confirmed that PhishGuard correctly handles HTTPS traffic, rejects unsupported HTTP methods, safely handles malformed requests, protects authenticated endpoints, rejects invalid JWT tokens, and accepts valid authenticated sessions.
+
+The main finding was that /docs and /openapi.json are currently publicly accessible. This was recorded for later remediation during the final hardening stage.
