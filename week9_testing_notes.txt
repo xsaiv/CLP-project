@@ -164,3 +164,105 @@ DAY 2 SUMMARY
 Day 2 confirmed that PhishGuard correctly handles HTTPS traffic, rejects unsupported HTTP methods, safely handles malformed requests, protects authenticated endpoints, rejects invalid JWT tokens, and accepts valid authenticated sessions.
 
 The main finding was that /docs and /openapi.json are currently publicly accessible. This was recorded for later remediation during the final hardening stage.
+
+============================================================
+WEEK 9 – DAY 3 RESULTS
+Authorization and User Isolation Testing
+============================================================
+
+1. User A History
+Expected:
+User A should see only their own analysis records.
+
+Actual:
+User A history contained only User A records.
+
+Status:
+PASS
+
+
+2. User B History
+Expected:
+User B should not see User A records.
+
+Actual:
+User B history contained only User B records.
+
+Status:
+PASS
+
+
+3. Dashboard Isolation
+Expected:
+Dashboard statistics should be calculated separately for each user.
+
+Actual:
+User A and User B displayed separate dashboard statistics.
+
+Status:
+PASS
+
+
+4. Cross-User Data Access
+Expected:
+One user must not access another user's analysis history.
+
+Actual:
+No cross-user history access was observed.
+
+Status:
+PASS
+
+
+5. Guest Analysis
+Expected:
+Guest analysis should not be added to authenticated user history.
+
+Actual:
+Guest analysis remained separate from authenticated user history.
+
+Status:
+PASS
+
+
+6. Logout Behaviour
+Expected:
+Logging out should remove browser access to protected pages.
+
+Actual:
+Protected Dashboard and History access was removed after logout.
+
+Status:
+PASS
+
+
+7. Protected API Without Token
+Expected:
+Dashboard and History APIs should reject unauthenticated requests.
+
+Actual:
+Requests without authentication returned 401 Unauthorized.
+
+Status:
+PASS
+
+
+8. Invalid Token
+Expected:
+Fake or invalid JWT tokens should be rejected.
+
+Actual:
+Invalid token requests returned 401 Unauthorized.
+
+Status:
+PASS
+
+
+DAY 3 SUMMARY
+
+Day 3 confirmed that PhishGuard correctly isolates user-specific data.
+User A and User B could access only their own History and Dashboard
+information. Guest analysis did not become associated with an
+authenticated user's personal history. Logout and invalid-token tests
+also confirmed that protected resources could not be accessed without
+valid authentication.
