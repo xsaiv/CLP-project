@@ -266,3 +266,122 @@ information. Guest analysis did not become associated with an
 authenticated user's personal history. Logout and invalid-token tests
 also confirmed that protected resources could not be accessed without
 valid authentication.
+
+============================================================
+WEEK 9 – DAY 4 RESULTS
+Controlled Web Attack and WAF Testing
+============================================================
+
+1. SQL Injection-Style Request
+Expected:
+Suspicious SQL injection patterns should be detected or blocked.
+
+Actual:
+Request was handled safely without server failure.
+
+Status:
+PASS
+
+
+2. XSS-Style Request
+Expected:
+Suspicious script input should be detected or blocked.
+
+Actual:
+Request was handled safely without server failure.
+
+Status:
+PASS
+
+
+3. Path Traversal Request
+Expected:
+Traversal attempts should not access server files.
+
+Actual:
+Request returned HTTP 404 Not Found.
+No sensitive file contents were exposed.
+No matching ModSecurity event was observed.
+
+Status:
+PASS
+
+
+4. Command Injection-Style Input
+Expected:
+Input should be treated as data and must not result in command execution.
+
+Actual:
+Request returned HTTP 200 OK.
+No evidence of command execution was observed.
+
+Status:
+PASS WITH OBSERVATION
+
+
+5. RFI-Style Input
+Expected:
+Input should be handled safely without unintended remote file inclusion.
+
+Actual:
+Request returned HTTP 200 OK.
+No evidence of remote file inclusion was observed.
+
+Status:
+PASS WITH OBSERVATION
+
+
+6. Host Header Validation
+Expected:
+Requests using an unexpected Host header should be rejected or handled by a default server block.
+
+Actual:
+Host: attacker.example returned HTTP 200 OK and served the PhishGuard homepage.
+
+Status:
+FINDING
+
+Action:
+Review Nginx server_name/default_server behaviour during Day 5 hardening and reject unexpected Host headers.
+
+
+7. Rate Limiting
+Expected:
+Repeated failed login attempts should eventually return HTTP 429 Too Many Requests.
+
+Actual:
+Repeated failed login attempts triggered HTTP 429 Too Many Requests.
+
+Status:
+PASS
+
+
+8. Client IP Logging
+Expected:
+Nginx and the backend should preserve the real client IP.
+
+Actual:
+Both Nginx and FastAPI/Uvicorn logs recorded the client IP as 192.168.56.104.
+
+Status:
+PASS
+
+
+9. WAF False-Positive Retest
+Expected:
+Legitimate IP-based URLs should remain functional after the scoped CRS exclusion.
+
+Actual:
+IP-based URL analysis remained functional.
+
+Status:
+PASS
+
+
+DAY 4 SUMMARY
+
+Day 4 focused on controlled attack-style testing and WAF verification. PhishGuard safely handled SQL injection-style, XSS-style, path traversal, command injection-style and RFI-style requests without server failure or unintended execution.
+
+Rate limiting successfully returned HTTP 429 after repeated failed login attempts, and client IP forwarding was confirmed in both Nginx and backend logs.
+
+A new hardening finding was identified: Nginx accepted an unexpected Host header and still served the PhishGuard homepage. This will be reviewed and remediated during Day 5 hardening.
