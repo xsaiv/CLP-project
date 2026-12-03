@@ -152,6 +152,11 @@ h3,
    3. HOME PAGE - HERO
    ========================================================= */
 
+/*
+   The hero background fills the available section while
+   preserving its aspect ratio. This prevents the background
+   artwork from appearing undersized on wider viewports.
+*/
 .hero {
     min-height: 520px;
 
@@ -170,12 +175,14 @@ h3,
         ),
         url("../assets/background.png");
 
-    background-size: auto 100%;
+    background-size: cover;
     background-position: center right;
     background-repeat: no-repeat;
 }
 
+/* Keeps the hero copy readable without stretching across wide screens. */
 .hero-content {
+    width: 100%;
     max-width: 620px;
 }
 
@@ -2444,31 +2451,39 @@ input:focus-visible {
     }
 
 
-    /* Home */
+    /* ---------- Home Page ---------- */
 
+    /*
+       Keep the desktop hero structure on tablets, but reduce
+       spacing and shift the artwork slightly so the focal image
+       remains visible without overlapping the text.
+    */
     .hero {
+        min-height: 500px;
         padding: 60px 30px;
 
-        text-align: center;
+        background-size: cover;
+        background-position: 68% center;
     }
 
     .hero-content {
-        margin: auto;
+        width: 100%;
+        max-width: 580px;
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 50px;
     }
 
     .hero-description {
-        margin-left: auto;
-        margin-right: auto;
+        max-width: 520px;
     }
 
-    .hero-visual {
-        margin-top: 50px;
-    }
-
+    /* Stack feature cards at tablet width for reliable readability. */
     .feature-section {
         grid-template-columns: 1fr;
-
-        padding: 0 30px 60px;
+        padding: 40px 30px 60px;
     }
 
 
@@ -2632,6 +2647,55 @@ input:focus-visible {
     .nav-links a,
     .nav-logout-button {
         font-size: 16px;
+    }
+
+
+    /* ---------- Home Page ---------- */
+
+    /*
+       Mobile layout keeps the same visual identity while reducing
+       hero height, typography, and spacing for narrow screens.
+    */
+    .hero {
+        min-height: auto;
+        padding: 45px 20px;
+
+        background-size: cover;
+        background-position: 72% center;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .small-heading {
+        margin-bottom: 14px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        margin-bottom: 18px;
+        font-size: 42px;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        margin-bottom: 26px;
+
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .primary-button {
+        padding: 14px 22px;
+    }
+
+    .feature-section {
+        grid-template-columns: 1fr;
+        gap: 18px;
+
+        padding: 35px 20px 50px;
     }
 
 
